@@ -1,1 +1,175 @@
-<!doctype html><html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Grade 12 Physics Quiz</title><script src="https://telegram.org/js/telegram-web-app.js"></script><style>*{box-sizing:border-box}body{margin:0;background:#0f172a;color:#f8fafc;font-family:system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column}header{padding:12px 10px 8px;background:#1e293b}h1{font-size:19px;margin:0 0 10px}nav{display:flex;gap:5px}button{flex:1;min-width:0;border:1px solid #475569;background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px 3px;font-weight:700;font-size:12px;cursor:pointer}button.active{background:#38bdf8;color:#0f172a}main{flex:1;min-height:0;position:relative}iframe{width:100%;height:100%;border:0;display:block}iframe[hidden]{display:none}</style></head><body><header><h1>Grade 12 Physics • Student Quiz</h1><nav aria-label="Quiz type"><button data-page="tf">1. True/False</button><button data-page="fill">2. Fill in the blanks</button><button data-page="mcq">3. MCQ</button></nav></header><main id="pages"></main><script>const frames={};const buttons=[...document.querySelectorAll('nav button')];try{window.Telegram?.WebApp?.ready();window.Telegram?.WebApp?.expand()}catch(e){}function openPage(key){if(!frames[key]){const f=document.createElement('iframe');f.title=key+' quiz';f.allow='clipboard-write';f.src=key+'.html';frames[key]=f;document.getElementById('pages').append(f)}for(const [k,f] of Object.entries(frames))f.hidden=k!==key;for(const b of buttons){b.classList.toggle('active',b.dataset.page===key);b.setAttribute('aria-pressed',String(b.dataset.page===key))}}buttons.forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));openPage('tf');</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>G-12 Physics | Student Mini App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f172a;color:#f8fafc;font-family:system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column}
+#gate{margin:auto;width:90%;max-width:420px;padding:25px 20px;text-align:center;background:#17243a;border:1px solid #334155;border-radius:16px}
+#gate h2{font-size:22px;margin:0 0 12px}
+#gate p{font-size:14px;color:#cbd5e1;line-height:1.6}
+#gate button{width:100%;margin-top:12px;min-height:48px;border:0;border-radius:10px;background:#38bdf8;color:#082f49;font-weight:700;font-size:15px}
+#gate button.secondary{background:#334155;color:white}
+#status{font-size:13px;color:#fbbf24;margin-top:15px;min-height:22px}
+#app{display:none;flex-direction:column;height:100%;min-height:0}
+header{padding:12px 10px 8px;background:#17243a;border-bottom:1px solid #334155}
+h1{font-size:18px;margin:0 0 4px}
+#welcome{font-size:12px;color:#a5b4fc;margin:0 0 10px}
+nav{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:5px}
+nav button{font:600 12px system-ui;min-height:48px;border:1px solid #475569;border-radius:10px;background:#1e293b;color:#e2e8f0;padding:5px;cursor:pointer}
+nav button[aria-selected=true]{background:#38bdf8;color:#082f49;border-color:#38bdf8}
+main{flex:1;min-height:0;position:relative}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0f172a}
+iframe[hidden]{display:none}
+@media print{header{display:none}}
+</style>
+</head>
+
+<body>
+
+<div id="gate">
+  <h2>G-12 Physics Quiz</h2>
+  <p>ကျောင်းသားများသည် Quiz ဖြေဆိုရန် အောက်ပါ Telegram Channel ကို Join လုပ်ထားရပါမည်။</p>
+  <button id="joinBtn">Join Channel</button>
+  <button id="verifyBtn" class="secondary">Verify Again</button>
+  <div id="status">Channel Membership စစ်ဆေးရန် အသင့်ဖြစ်ပါပြီ။</div>
+</div>
+
+<div id="app">
+<header>
+<h1>G-12 Physics • All-in-One</h1>
+<p id="welcome">SaYar Ngwe Htun Soe · Student Practice</p>
+<nav role="tablist">
+<button role="tab" aria-selected="false">1. True / False<br>253 Q</button>
+<button role="tab" aria-selected="false">2. Fill in the Blanks<br>900 Q</button>
+<button role="tab" aria-selected="false">3. MCQ<br>626 Q</button>
+</nav>
+</header>
+
+<main>
+<iframe title="True / False" data-src="tf.html" hidden></iframe>
+<iframe title="Fill in the Blanks" data-src="fill.html" hidden></iframe>
+<iframe title="MCQ" data-src="mcq.html" hidden></iframe>
+</main>
+</div>
+
+<script defer>
+const WORKER_URL =
+"https://g12-physics-backend.ngwehtunsoe777.workers.dev/";
+
+const CHANNEL_URL =
+"https://t.me/specialphysics_SrNGWE";
+
+const tg = window.Telegram?.WebApp;
+verifyBtn.addEventListener("click",()=>{
+  alert("Verify Button အလုပ်လုပ်နေပါသည်။");
+  verifyMembership();
+});
+const gate = document.getElementById("gate");
+const app = document.getElementById("app");
+const statusText = document.getElementById("status");
+const verifyBtn = document.getElementById("verifyBtn");
+const joinBtn = document.getElementById("joinBtn");
+
+const tabs = [...document.querySelectorAll("nav button")];
+const frames = [...document.querySelectorAll("iframe")];
+
+function select(i){
+  tabs.forEach((b,j)=>{
+    b.setAttribute("aria-selected",String(i===j));
+    frames[j].hidden=i!==j;
+  });
+
+  const f=frames[i];
+  if(!f.getAttribute("src")){
+    f.src=f.dataset.src;
+  }
+}
+
+tabs.forEach((b,i)=>{
+  b.addEventListener("click",()=>select(i));
+});
+
+function openChannel(){
+  window.location.href = CHANNEL_URL;
+}
+
+joinBtn.addEventListener("click",openChannel);
+
+async function verifyMembership(){
+  verifyBtn.disabled=true;
+  statusText.textContent="Membership စစ်ဆေးနေပါသည်...";
+
+  try{
+    if(!tg || !tg.initData){
+      throw new Error(
+        "Telegram Bot မှတစ်ဆင့် Mini App ကို ဖွင့်ပေးပါ။"
+      );
+    }
+
+    const response=await fetch(WORKER_URL,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({
+        initData:tg.initData
+      })
+    });
+
+    const result=await response.json();
+
+    if(!response.ok){
+      throw new Error(result.error || "Verification failed");
+    }
+
+    if(result.isMember===true){
+      statusText.textContent="Membership အတည်ပြုပြီးပါပြီ။";
+
+      gate.style.display="none";
+      app.style.display="flex";
+
+      const user=tg.initDataUnsafe?.user;
+
+      if(user){
+        document.getElementById("welcome").textContent=
+          "Welcome, "+user.first_name+" · Student Practice";
+      }
+
+      tg.ready();
+      tg.expand();
+
+      select(0);
+
+    }else{
+      statusText.textContent=
+        "Channel ကို Join လုပ်ပြီး Verify Again နှိပ်ပါ။";
+    }
+
+  }catch(error){
+    statusText.textContent=
+      "စစ်ဆေးမှု မအောင်မြင်ပါ။ "+error.message;
+  }finally{
+    verifyBtn.disabled=false;
+  }
+}
+
+verifyBtn.addEventListener("click",()=>{
+  statusText.textContent="Verify Button အလုပ်လုပ်နေပါသည်။";
+  verifyMembership();
+});
+
+if(tg){
+  tg.ready();
+  tg.expand();
+}
+
+verifyMembership();
+</script>
+
+</body>
+</html>
