@@ -1,0 +1,4549 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>G-12 Physics — True / False Interactive Quiz &amp; Exam Generator</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true,
+    packages: {'[+]': ['ams']}
+  },
+  loader: {load: ['[tex]/ams']},
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+  }
+};
+</script>
+<script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-2: #162032;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #6366f1;
+    --green: #22c55e;
+    --green-bg: rgba(34, 197, 94, 0.14);
+    --red: #ef4444;
+    --red-bg: rgba(239, 68, 68, 0.14);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245, 158, 11, 0.14);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: 56px;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .header-card {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.28);
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .badge-type {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.4;
+  }
+  .subtitle {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .teacher-btn {
+    background: rgba(99, 102, 241, 0.18);
+    color: #c7d2fe;
+    border: 1px solid rgba(99, 102, 241, 0.45);
+    border-radius: 12px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .teacher-btn:hover { background: rgba(99, 102, 241, 0.3); }
+  .exam-quick-btn {
+    background: rgba(34, 197, 94, 0.18);
+    color: #bbf7d0;
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    border-radius: 12px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .exam-quick-btn:hover { background: rgba(34, 197, 94, 0.3); }
+
+  .chapter-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .chapter-select-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .chapter-select-row label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  select, input[type="text"], input[type="number"], textarea {
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    line-height: 1.6;
+  }
+  select:focus, input[type="text"]:focus, input[type="number"]:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  #chapter-select { flex: 1; min-width: 200px; font-weight: 600; }
+  .pill-scroll {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+  .ch-pill {
+    flex: 0 0 auto;
+    background: #0f172a;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.5;
+  }
+  .ch-pill.has-q { color: #e2e8f0; border-color: #475569; }
+  .ch-pill.active {
+    background: var(--accent);
+    color: #0f172a;
+    border-color: var(--accent);
+  }
+
+  .status-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  #student-name { flex: 1; min-width: 170px; }
+  .score-pill {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 14px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 6px;
+    background: #0f172a;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    transition: width 0.25s ease;
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+  .q-card.correct { border-color: rgba(34, 197, 94, 0.6); }
+  .q-card.wrong { border-color: rgba(239, 68, 68, 0.6); }
+  .q-meta {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    background: #0f172a;
+    border: 1px solid var(--border);
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 14px;
+    line-height: 1.75;
+  }
+  .blank-slot {
+    display: inline-block;
+    min-width: 84px;
+    border-bottom: 2px dashed var(--accent);
+    color: var(--accent);
+    text-align: center;
+    padding: 0 6px;
+    font-weight: 700;
+  }
+
+  .fb-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .fb-input { flex: 1; min-width: 180px; font-size: 15px; min-height: 44px; }
+  .check-btn {
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    line-height: 1.5;
+  }
+  .check-btn:disabled { opacity: 0.55; cursor: default; }
+
+  .exp-box {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    font-size: 14px;
+    color: #e2e8f0;
+    line-height: 1.7;
+  }
+  .exp-box.wrong-fb {
+    background: var(--red-bg);
+    border-color: rgba(239, 68, 68, 0.35);
+  }
+  .exp-box.right-fb {
+    background: var(--green-bg);
+    border-color: rgba(34, 197, 94, 0.35);
+  }
+
+  /* Equation and Greek-symbol tools */
+  .math-tools { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px; align-items:center; }
+  .math-tools[hidden] { display:none !important; }
+  .math-toggle { display:inline-flex; align-items:center; gap:6px; min-height:36px; margin:7px 0 4px; padding:7px 11px; border:1px solid var(--border); border-radius:9px; background:rgba(56,189,248,.08); color:var(--accent); font-size:13px; font-weight:700; cursor:pointer; }
+  .math-toggle:hover,.math-toggle:focus { border-color:var(--accent); outline:2px solid rgba(56,189,248,.18); }
+  .math-tools .tool-label { color:var(--muted); font-size:12px; font-weight:700; margin-right:3px; }
+  .math-key { min-width:36px; min-height:36px; padding:5px 9px; border:1px solid var(--border); border-radius:9px; background:#0f172a; color:#e0f2fe; font-size:16px; font-weight:700; cursor:pointer; }
+  .math-key:hover,.math-key:focus { border-color:var(--accent); background:#162238; outline:2px solid rgba(56,189,248,.18); }
+  .math-hint { color:var(--muted); font-size:12px; margin:3px 0 8px; }
+  .math-toggle:disabled { opacity:.5; cursor:not-allowed; }
+  .equation-preview { display:block; width:100%; min-height:34px; margin-top:7px; padding:7px 10px; border:1px dashed var(--border); border-radius:9px; color:#e2e8f0; background:rgba(15,23,42,.7); overflow-x:auto; font-size:15px; }
+  .q-text mjx-container, .exp-box mjx-container, .preview-box mjx-container, .exam-paper-sheet mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden; }
+
+  @media (max-width:480px) {
+    .container { padding:10px; }
+    .q-card { padding:13px; }
+    .q-text { font-size:15px; }
+    .math-key { min-width:34px; min-height:38px; }
+    .fb-row { display:block; }
+    .fb-input { width:100%; margin-bottom:7px; }
+    .check-btn { width:100%; }
+  }
+
+  .summary-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    margin-top: 18px;
+  }
+  .summary-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    line-height: 1.5;
+  }
+  .btn-secondary {
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.5;
+  }
+  .btn-green { background: var(--green); color: #052e16; border: none; border-radius: 12px; padding: 11px 18px; font-size: 14px; font-weight: 800; cursor: pointer; line-height: 1.5; }
+  .btn-amber { background: var(--amber); color: #1c1917; border: none; border-radius: 12px; padding: 11px 18px; font-size: 14px; font-weight: 800; cursor: pointer; line-height: 1.5; }
+  .btn-indigo { background: #6366f1; color: #ffffff; border: none; border-radius: 12px; padding: 11px 18px; font-size: 14px; font-weight: 800; cursor: pointer; line-height: 1.5; }
+  .btn-red { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); border-radius: 10px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; line-height: 1.5; }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #22c55e;
+    color: #052e16;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    z-index: 9999;
+    display: none;
+  }
+
+  /* Teacher Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.88);
+    z-index: 5000;
+    display: none;
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: block; }
+  .modal-box {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #1e293b;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: #0f172a;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-header h2 { margin: 0; font-size: 17px; }
+  .tab-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #162032;
+    border-bottom: 1px solid var(--border);
+  }
+  @media (max-width: 600px) {
+    .tab-bar { grid-template-columns: repeat(2, 1fr); }
+  }
+  .tab-btn {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 12px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.5;
+  }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .tab-panel { display: none; padding: 18px; }
+  .tab-panel.active { display: block; }
+  .field-group { margin-bottom: 12px; }
+  .field-group label { display: block; font-size: 13px; font-weight: 700; color: #cbd5e1; margin-bottom: 5px; }
+  .field-group input, .field-group textarea, .field-group select { width: 100%; }
+  .preview-box {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .q-manage-item {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .ch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .ch-stat-card {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+  }
+
+  /* Exam Generator Specific Styles */
+  .exam-controls-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.7fr 1fr;
+    gap: 10px;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 680px) {
+    .exam-controls-grid { grid-template-columns: 1fr; }
+  }
+  .exam-toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .view-switch {
+    display: inline-flex;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3px;
+  }
+  .view-switch button {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .view-switch button.active {
+    background: var(--accent);
+    color: #0f172a;
+  }
+
+  /* Printable A4 Paper Preview */
+  .exam-paper-sheet {
+    background: #ffffff;
+    color: #111827;
+    border-radius: 12px;
+    padding: 28px 34px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+    font-family: "Times New Roman", "Noto Serif Myanmar", "Noto Sans Myanmar", Georgia, serif;
+    line-height: 1.65;
+  }
+  .exam-paper-header {
+    text-align: center;
+    border-bottom: 2px solid #111827;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .exam-paper-header h2 {
+    margin: 0 0 4px;
+    font-size: 19px;
+    font-weight: 800;
+    color: #000;
+    text-transform: uppercase;
+  }
+  .exam-paper-header .exam-sub {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1f2937;
+  }
+  .exam-meta-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #9ca3af;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .exam-ch-section {
+    margin-top: 16px;
+    margin-bottom: 14px;
+  }
+  .exam-ch-heading {
+    font-size: 14px;
+    font-weight: 800;
+    background: #f3f4f6;
+    border-left: 4px solid #111827;
+    padding: 4px 10px;
+    margin-bottom: 8px;
+    color: #111827;
+  }
+  .exam-q-item {
+    margin-bottom: 8px;
+    font-size: 14.5px;
+    padding-left: 6px;
+    page-break-inside: avoid;
+  }
+  .exam-q-num {
+    font-weight: 700;
+    display: inline-block;
+    min-width: 28px;
+  }
+  .exam-blank-line {
+    display: inline-block;
+    min-width: 95px;
+    border-bottom: 1.5px solid #111827;
+    text-align: center;
+    font-weight: 700;
+    color: #047857;
+    padding: 0 4px;
+  }
+  .answer-key-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 8px 16px;
+    margin-top: 10px;
+  }
+  .ak-item {
+    font-size: 14px;
+    padding: 5px 8px;
+    border-bottom: 1px dotted #d1d5db;
+    page-break-inside: avoid;
+  }
+  .ak-ch-title {
+    grid-column: 1 / -1;
+    font-weight: 800;
+    font-size: 14px;
+    background: #f3f4f6;
+    padding: 4px 8px;
+    margin-top: 8px;
+    border-left: 3px solid #111827;
+  }
+  .no-ans-badge {
+    display: inline-block;
+    font-size: 11px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: sans-serif;
+  }
+
+  /* Print Stylesheet — Prints ONLY the generated Exam Sheet cleanly on A4 */
+  @media print {
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .container, .toast, .modal-header, .tab-bar, .no-print {
+      display: none !important;
+    }
+    .modal-backdrop {
+      position: static !important;
+      display: block !important;
+      background: #ffffff !important;
+      padding: 0 !important;
+      overflow: visible !important;
+    }
+    .modal-box {
+      max-width: 100% !important;
+      border: none !important;
+      background: #ffffff !important;
+      box-shadow: none !important;
+    }
+    .tab-panel {
+      display: none !important;
+      padding: 0 !important;
+    }
+    #tab-exam {
+      display: block !important;
+    }
+    .exam-paper-sheet {
+      box-shadow: none !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+    }
+  }
+</style>
+<style type="text/css">.CtxtMenu_InfoClose {  top:.2em; right:.2em;}
+.CtxtMenu_InfoContent {  overflow:auto; text-align:left; font-size:80%;  padding:.4em .6em; border:1px inset; margin:1em 0px;  max-height:20em; max-width:30em; background-color:#EEEEEE;  white-space:normal;}
+.CtxtMenu_Info.CtxtMenu_MousePost {outline:none;}
+.CtxtMenu_Info {  position:fixed; left:50%; width:auto; text-align:center;  border:3px outset; padding:1em 2em; background-color:#DDDDDD;  color:black;  cursor:default; font-family:message-box; font-size:120%;  font-style:normal; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 15px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius:15px;               /* Safari and Chrome */  -moz-border-radius:15px;                  /* Firefox */  -khtml-border-radius:15px;                /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */  filter:progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color="gray", Positive="true"); /* IE */}
+</style><style type="text/css">.CtxtMenu_MenuClose {  position:absolute;  cursor:pointer;  display:inline-block;  border:2px solid #AAA;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  font-family: "Courier New", Courier;  font-size:24px;  color:#F0F0F0}
+.CtxtMenu_MenuClose span {  display:block; background-color:#AAA; border:1.5px solid;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  line-height:0;  padding:8px 0 6px     /* may need to be browser-specific */}
+.CtxtMenu_MenuClose:hover {  color:white!important;  border:2px solid #CCC!important}
+.CtxtMenu_MenuClose:hover span {  background-color:#CCC!important}
+.CtxtMenu_MenuClose:hover:focus {  outline:none}
+</style><style type="text/css">.CtxtMenu_Menu {  position:absolute;  background-color:white;  color:black;  width:auto; padding:5px 0px;  border:1px solid #CCCCCC; margin:0; cursor:default;  font: menu; text-align:left; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 5px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius: 5px;             /* Safari and Chrome */  -moz-border-radius: 5px;                /* Firefox */  -khtml-border-radius: 5px;              /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */}
+.CtxtMenu_MenuItem {  padding: 1px 2em;  background:transparent;}
+.CtxtMenu_MenuArrow {  position:absolute; right:.5em; padding-top:.25em; color:#666666;  font-family: null; font-size: .75em}
+.CtxtMenu_MenuActive .CtxtMenu_MenuArrow {color:white}
+.CtxtMenu_MenuArrow.CtxtMenu_RTL {left:.5em; right:auto}
+.CtxtMenu_MenuCheck {  position:absolute; left:.7em;  font-family: null}
+.CtxtMenu_MenuCheck.CtxtMenu_RTL { right:.7em; left:auto }
+.CtxtMenu_MenuRadioCheck {  position:absolute; left: .7em;}
+.CtxtMenu_MenuRadioCheck.CtxtMenu_RTL {  right: .7em; left:auto}
+.CtxtMenu_MenuInputBox {  padding-left: 1em; right:.5em; color:#666666;  font-family: null;}
+.CtxtMenu_MenuInputBox.CtxtMenu_RTL {  left: .1em;}
+.CtxtMenu_MenuComboBox {  left:.1em; padding-bottom:.5em;}
+.CtxtMenu_MenuSlider {  left: .1em;}
+.CtxtMenu_SliderValue {  position:absolute; right:.1em; padding-top:.25em; color:#333333;  font-size: .75em}
+.CtxtMenu_SliderBar {  outline: none; background: #d3d3d3}
+.CtxtMenu_MenuLabel {  padding: 1px 2em 3px 1.33em;  font-style:italic}
+.CtxtMenu_MenuRule {  border-top: 1px solid #DDDDDD;  margin: 4px 3px;}
+.CtxtMenu_MenuDisabled {  color:GrayText}
+.CtxtMenu_MenuActive {  background-color: #606872;  color: white;}
+.CtxtMenu_MenuDisabled:focus {  background-color: #E8E8E8}
+.CtxtMenu_MenuLabel:focus {  background-color: #E8E8E8}
+.CtxtMenu_ContextMenu:focus {  outline:none}
+.CtxtMenu_ContextMenu .CtxtMenu_MenuItem:focus {  outline:none}
+.CtxtMenu_SelectionMenu {  position:relative; float:left;  border-bottom: none; -webkit-box-shadow:none; -webkit-border-radius:0px; }
+.CtxtMenu_SelectionItem {  padding-right: 1em;}
+.CtxtMenu_Selection {  right: 40%; width:50%; }
+.CtxtMenu_SelectionBox {  padding: 0em; max-height:20em; max-width: none;  background-color:#FFFFFF;}
+.CtxtMenu_SelectionDivider {  clear: both; border-top: 2px solid #000000;}
+.CtxtMenu_Menu .CtxtMenu_MenuClose {  top:-10px; left:-10px}
+</style><style type="text/css">.CtxtMenu_InfoClose {  top:.2em; right:.2em;}
+.CtxtMenu_InfoContent {  overflow:auto; text-align:left; font-size:80%;  padding:.4em .6em; border:1px inset; margin:1em 0px;  max-height:20em; max-width:30em; background-color:#EEEEEE;  white-space:normal;}
+.CtxtMenu_Info.CtxtMenu_MousePost {outline:none;}
+.CtxtMenu_Info {  position:fixed; left:50%; width:auto; text-align:center;  border:3px outset; padding:1em 2em; background-color:#DDDDDD;  color:black;  cursor:default; font-family:message-box; font-size:120%;  font-style:normal; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 15px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius:15px;               /* Safari and Chrome */  -moz-border-radius:15px;                  /* Firefox */  -khtml-border-radius:15px;                /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */  filter:progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color="gray", Positive="true"); /* IE */}
+</style><style type="text/css">.CtxtMenu_MenuClose {  position:absolute;  cursor:pointer;  display:inline-block;  border:2px solid #AAA;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  font-family: "Courier New", Courier;  font-size:24px;  color:#F0F0F0}
+.CtxtMenu_MenuClose span {  display:block; background-color:#AAA; border:1.5px solid;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  line-height:0;  padding:8px 0 6px     /* may need to be browser-specific */}
+.CtxtMenu_MenuClose:hover {  color:white!important;  border:2px solid #CCC!important}
+.CtxtMenu_MenuClose:hover span {  background-color:#CCC!important}
+.CtxtMenu_MenuClose:hover:focus {  outline:none}
+</style><style type="text/css">.CtxtMenu_Menu {  position:absolute;  background-color:white;  color:black;  width:auto; padding:5px 0px;  border:1px solid #CCCCCC; margin:0; cursor:default;  font: menu; text-align:left; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 5px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius: 5px;             /* Safari and Chrome */  -moz-border-radius: 5px;                /* Firefox */  -khtml-border-radius: 5px;              /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */}
+.CtxtMenu_MenuItem {  padding: 1px 2em;  background:transparent;}
+.CtxtMenu_MenuArrow {  position:absolute; right:.5em; padding-top:.25em; color:#666666;  font-family: null; font-size: .75em}
+.CtxtMenu_MenuActive .CtxtMenu_MenuArrow {color:white}
+.CtxtMenu_MenuArrow.CtxtMenu_RTL {left:.5em; right:auto}
+.CtxtMenu_MenuCheck {  position:absolute; left:.7em;  font-family: null}
+.CtxtMenu_MenuCheck.CtxtMenu_RTL { right:.7em; left:auto }
+.CtxtMenu_MenuRadioCheck {  position:absolute; left: .7em;}
+.CtxtMenu_MenuRadioCheck.CtxtMenu_RTL {  right: .7em; left:auto}
+.CtxtMenu_MenuInputBox {  padding-left: 1em; right:.5em; color:#666666;  font-family: null;}
+.CtxtMenu_MenuInputBox.CtxtMenu_RTL {  left: .1em;}
+.CtxtMenu_MenuComboBox {  left:.1em; padding-bottom:.5em;}
+.CtxtMenu_MenuSlider {  left: .1em;}
+.CtxtMenu_SliderValue {  position:absolute; right:.1em; padding-top:.25em; color:#333333;  font-size: .75em}
+.CtxtMenu_SliderBar {  outline: none; background: #d3d3d3}
+.CtxtMenu_MenuLabel {  padding: 1px 2em 3px 1.33em;  font-style:italic}
+.CtxtMenu_MenuRule {  border-top: 1px solid #DDDDDD;  margin: 4px 3px;}
+.CtxtMenu_MenuDisabled {  color:GrayText}
+.CtxtMenu_MenuActive {  background-color: #606872;  color: white;}
+.CtxtMenu_MenuDisabled:focus {  background-color: #E8E8E8}
+.CtxtMenu_MenuLabel:focus {  background-color: #E8E8E8}
+.CtxtMenu_ContextMenu:focus {  outline:none}
+.CtxtMenu_ContextMenu .CtxtMenu_MenuItem:focus {  outline:none}
+.CtxtMenu_SelectionMenu {  position:relative; float:left;  border-bottom: none; -webkit-box-shadow:none; -webkit-border-radius:0px; }
+.CtxtMenu_SelectionItem {  padding-right: 1em;}
+.CtxtMenu_Selection {  right: 40%; width:50%; }
+.CtxtMenu_SelectionBox {  padding: 0em; max-height:20em; max-width: none;  background-color:#FFFFFF;}
+.CtxtMenu_SelectionDivider {  clear: both; border-top: 2px solid #000000;}
+.CtxtMenu_Menu .CtxtMenu_MenuClose {  top:-10px; left:-10px}
+</style><style type="text/css">.CtxtMenu_InfoClose {  top:.2em; right:.2em;}
+.CtxtMenu_InfoContent {  overflow:auto; text-align:left; font-size:80%;  padding:.4em .6em; border:1px inset; margin:1em 0px;  max-height:20em; max-width:30em; background-color:#EEEEEE;  white-space:normal;}
+.CtxtMenu_Info.CtxtMenu_MousePost {outline:none;}
+.CtxtMenu_Info {  position:fixed; left:50%; width:auto; text-align:center;  border:3px outset; padding:1em 2em; background-color:#DDDDDD;  color:black;  cursor:default; font-family:message-box; font-size:120%;  font-style:normal; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 15px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius:15px;               /* Safari and Chrome */  -moz-border-radius:15px;                  /* Firefox */  -khtml-border-radius:15px;                /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */  filter:progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color="gray", Positive="true"); /* IE */}
+</style><style type="text/css">.CtxtMenu_MenuClose {  position:absolute;  cursor:pointer;  display:inline-block;  border:2px solid #AAA;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  font-family: "Courier New", Courier;  font-size:24px;  color:#F0F0F0}
+.CtxtMenu_MenuClose span {  display:block; background-color:#AAA; border:1.5px solid;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  line-height:0;  padding:8px 0 6px     /* may need to be browser-specific */}
+.CtxtMenu_MenuClose:hover {  color:white!important;  border:2px solid #CCC!important}
+.CtxtMenu_MenuClose:hover span {  background-color:#CCC!important}
+.CtxtMenu_MenuClose:hover:focus {  outline:none}
+</style><style type="text/css">.CtxtMenu_Menu {  position:absolute;  background-color:white;  color:black;  width:auto; padding:5px 0px;  border:1px solid #CCCCCC; margin:0; cursor:default;  font: menu; text-align:left; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 5px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius: 5px;             /* Safari and Chrome */  -moz-border-radius: 5px;                /* Firefox */  -khtml-border-radius: 5px;              /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */}
+.CtxtMenu_MenuItem {  padding: 1px 2em;  background:transparent;}
+.CtxtMenu_MenuArrow {  position:absolute; right:.5em; padding-top:.25em; color:#666666;  font-family: null; font-size: .75em}
+.CtxtMenu_MenuActive .CtxtMenu_MenuArrow {color:white}
+.CtxtMenu_MenuArrow.CtxtMenu_RTL {left:.5em; right:auto}
+.CtxtMenu_MenuCheck {  position:absolute; left:.7em;  font-family: null}
+.CtxtMenu_MenuCheck.CtxtMenu_RTL { right:.7em; left:auto }
+.CtxtMenu_MenuRadioCheck {  position:absolute; left: .7em;}
+.CtxtMenu_MenuRadioCheck.CtxtMenu_RTL {  right: .7em; left:auto}
+.CtxtMenu_MenuInputBox {  padding-left: 1em; right:.5em; color:#666666;  font-family: null;}
+.CtxtMenu_MenuInputBox.CtxtMenu_RTL {  left: .1em;}
+.CtxtMenu_MenuComboBox {  left:.1em; padding-bottom:.5em;}
+.CtxtMenu_MenuSlider {  left: .1em;}
+.CtxtMenu_SliderValue {  position:absolute; right:.1em; padding-top:.25em; color:#333333;  font-size: .75em}
+.CtxtMenu_SliderBar {  outline: none; background: #d3d3d3}
+.CtxtMenu_MenuLabel {  padding: 1px 2em 3px 1.33em;  font-style:italic}
+.CtxtMenu_MenuRule {  border-top: 1px solid #DDDDDD;  margin: 4px 3px;}
+.CtxtMenu_MenuDisabled {  color:GrayText}
+.CtxtMenu_MenuActive {  background-color: #606872;  color: white;}
+.CtxtMenu_MenuDisabled:focus {  background-color: #E8E8E8}
+.CtxtMenu_MenuLabel:focus {  background-color: #E8E8E8}
+.CtxtMenu_ContextMenu:focus {  outline:none}
+.CtxtMenu_ContextMenu .CtxtMenu_MenuItem:focus {  outline:none}
+.CtxtMenu_SelectionMenu {  position:relative; float:left;  border-bottom: none; -webkit-box-shadow:none; -webkit-border-radius:0px; }
+.CtxtMenu_SelectionItem {  padding-right: 1em;}
+.CtxtMenu_Selection {  right: 40%; width:50%; }
+.CtxtMenu_SelectionBox {  padding: 0em; max-height:20em; max-width: none;  background-color:#FFFFFF;}
+.CtxtMenu_SelectionDivider {  clear: both; border-top: 2px solid #000000;}
+.CtxtMenu_Menu .CtxtMenu_MenuClose {  top:-10px; left:-10px}
+</style><style type="text/css">.CtxtMenu_InfoClose {  top:.2em; right:.2em;}
+.CtxtMenu_InfoContent {  overflow:auto; text-align:left; font-size:80%;  padding:.4em .6em; border:1px inset; margin:1em 0px;  max-height:20em; max-width:30em; background-color:#EEEEEE;  white-space:normal;}
+.CtxtMenu_Info.CtxtMenu_MousePost {outline:none;}
+.CtxtMenu_Info {  position:fixed; left:50%; width:auto; text-align:center;  border:3px outset; padding:1em 2em; background-color:#DDDDDD;  color:black;  cursor:default; font-family:message-box; font-size:120%;  font-style:normal; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 15px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius:15px;               /* Safari and Chrome */  -moz-border-radius:15px;                  /* Firefox */  -khtml-border-radius:15px;                /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */  filter:progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color="gray", Positive="true"); /* IE */}
+</style><style type="text/css">.CtxtMenu_MenuClose {  position:absolute;  cursor:pointer;  display:inline-block;  border:2px solid #AAA;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  font-family: "Courier New", Courier;  font-size:24px;  color:#F0F0F0}
+.CtxtMenu_MenuClose span {  display:block; background-color:#AAA; border:1.5px solid;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  line-height:0;  padding:8px 0 6px     /* may need to be browser-specific */}
+.CtxtMenu_MenuClose:hover {  color:white!important;  border:2px solid #CCC!important}
+.CtxtMenu_MenuClose:hover span {  background-color:#CCC!important}
+.CtxtMenu_MenuClose:hover:focus {  outline:none}
+</style><style type="text/css">.CtxtMenu_Menu {  position:absolute;  background-color:white;  color:black;  width:auto; padding:5px 0px;  border:1px solid #CCCCCC; margin:0; cursor:default;  font: menu; text-align:left; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 5px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius: 5px;             /* Safari and Chrome */  -moz-border-radius: 5px;                /* Firefox */  -khtml-border-radius: 5px;              /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */}
+.CtxtMenu_MenuItem {  padding: 1px 2em;  background:transparent;}
+.CtxtMenu_MenuArrow {  position:absolute; right:.5em; padding-top:.25em; color:#666666;  font-family: null; font-size: .75em}
+.CtxtMenu_MenuActive .CtxtMenu_MenuArrow {color:white}
+.CtxtMenu_MenuArrow.CtxtMenu_RTL {left:.5em; right:auto}
+.CtxtMenu_MenuCheck {  position:absolute; left:.7em;  font-family: null}
+.CtxtMenu_MenuCheck.CtxtMenu_RTL { right:.7em; left:auto }
+.CtxtMenu_MenuRadioCheck {  position:absolute; left: .7em;}
+.CtxtMenu_MenuRadioCheck.CtxtMenu_RTL {  right: .7em; left:auto}
+.CtxtMenu_MenuInputBox {  padding-left: 1em; right:.5em; color:#666666;  font-family: null;}
+.CtxtMenu_MenuInputBox.CtxtMenu_RTL {  left: .1em;}
+.CtxtMenu_MenuComboBox {  left:.1em; padding-bottom:.5em;}
+.CtxtMenu_MenuSlider {  left: .1em;}
+.CtxtMenu_SliderValue {  position:absolute; right:.1em; padding-top:.25em; color:#333333;  font-size: .75em}
+.CtxtMenu_SliderBar {  outline: none; background: #d3d3d3}
+.CtxtMenu_MenuLabel {  padding: 1px 2em 3px 1.33em;  font-style:italic}
+.CtxtMenu_MenuRule {  border-top: 1px solid #DDDDDD;  margin: 4px 3px;}
+.CtxtMenu_MenuDisabled {  color:GrayText}
+.CtxtMenu_MenuActive {  background-color: #606872;  color: white;}
+.CtxtMenu_MenuDisabled:focus {  background-color: #E8E8E8}
+.CtxtMenu_MenuLabel:focus {  background-color: #E8E8E8}
+.CtxtMenu_ContextMenu:focus {  outline:none}
+.CtxtMenu_ContextMenu .CtxtMenu_MenuItem:focus {  outline:none}
+.CtxtMenu_SelectionMenu {  position:relative; float:left;  border-bottom: none; -webkit-box-shadow:none; -webkit-border-radius:0px; }
+.CtxtMenu_SelectionItem {  padding-right: 1em;}
+.CtxtMenu_Selection {  right: 40%; width:50%; }
+.CtxtMenu_SelectionBox {  padding: 0em; max-height:20em; max-width: none;  background-color:#FFFFFF;}
+.CtxtMenu_SelectionDivider {  clear: both; border-top: 2px solid #000000;}
+.CtxtMenu_Menu .CtxtMenu_MenuClose {  top:-10px; left:-10px}
+</style><style>.mcq-options{display:grid;gap:8px}.mcq-option{text-align:left;padding:12px;border:1px solid var(--border);border-radius:10px;background:#0f172a;color:var(--text);font:inherit;cursor:pointer;overflow-wrap:anywhere}.mcq-option:hover:not(:disabled){border-color:var(--accent)}.mcq-option.right-choice{border-color:var(--green);background:var(--green-bg)}.mcq-option.wrong-choice{border-color:var(--red);background:var(--red-bg)}.exam-option{margin-left:30px;display:inline-block;min-width:40%;padding:3px}.mcq-option mjx-container{max-width:100%;overflow-x:auto}body{font-family:Segoe UI, Noto Sans Myanmar, Myanmar Text, sans-serif}</style><style type="text/css">.CtxtMenu_InfoClose {  top:.2em; right:.2em;}
+.CtxtMenu_InfoContent {  overflow:auto; text-align:left; font-size:80%;  padding:.4em .6em; border:1px inset; margin:1em 0px;  max-height:20em; max-width:30em; background-color:#EEEEEE;  white-space:normal;}
+.CtxtMenu_Info.CtxtMenu_MousePost {outline:none;}
+.CtxtMenu_Info {  position:fixed; left:50%; width:auto; text-align:center;  border:3px outset; padding:1em 2em; background-color:#DDDDDD;  color:black;  cursor:default; font-family:message-box; font-size:120%;  font-style:normal; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 15px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius:15px;               /* Safari and Chrome */  -moz-border-radius:15px;                  /* Firefox */  -khtml-border-radius:15px;                /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */  filter:progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color="gray", Positive="true"); /* IE */}
+</style><style type="text/css">.CtxtMenu_MenuClose {  position:absolute;  cursor:pointer;  display:inline-block;  border:2px solid #AAA;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  font-family: "Courier New", Courier;  font-size:24px;  color:#F0F0F0}
+.CtxtMenu_MenuClose span {  display:block; background-color:#AAA; border:1.5px solid;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  line-height:0;  padding:8px 0 6px     /* may need to be browser-specific */}
+.CtxtMenu_MenuClose:hover {  color:white!important;  border:2px solid #CCC!important}
+.CtxtMenu_MenuClose:hover span {  background-color:#CCC!important}
+.CtxtMenu_MenuClose:hover:focus {  outline:none}
+</style><style type="text/css">.CtxtMenu_Menu {  position:absolute;  background-color:white;  color:black;  width:auto; padding:5px 0px;  border:1px solid #CCCCCC; margin:0; cursor:default;  font: menu; text-align:left; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 5px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius: 5px;             /* Safari and Chrome */  -moz-border-radius: 5px;                /* Firefox */  -khtml-border-radius: 5px;              /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */}
+.CtxtMenu_MenuItem {  padding: 1px 2em;  background:transparent;}
+.CtxtMenu_MenuArrow {  position:absolute; right:.5em; padding-top:.25em; color:#666666;  font-family: null; font-size: .75em}
+.CtxtMenu_MenuActive .CtxtMenu_MenuArrow {color:white}
+.CtxtMenu_MenuArrow.CtxtMenu_RTL {left:.5em; right:auto}
+.CtxtMenu_MenuCheck {  position:absolute; left:.7em;  font-family: null}
+.CtxtMenu_MenuCheck.CtxtMenu_RTL { right:.7em; left:auto }
+.CtxtMenu_MenuRadioCheck {  position:absolute; left: .7em;}
+.CtxtMenu_MenuRadioCheck.CtxtMenu_RTL {  right: .7em; left:auto}
+.CtxtMenu_MenuInputBox {  padding-left: 1em; right:.5em; color:#666666;  font-family: null;}
+.CtxtMenu_MenuInputBox.CtxtMenu_RTL {  left: .1em;}
+.CtxtMenu_MenuComboBox {  left:.1em; padding-bottom:.5em;}
+.CtxtMenu_MenuSlider {  left: .1em;}
+.CtxtMenu_SliderValue {  position:absolute; right:.1em; padding-top:.25em; color:#333333;  font-size: .75em}
+.CtxtMenu_SliderBar {  outline: none; background: #d3d3d3}
+.CtxtMenu_MenuLabel {  padding: 1px 2em 3px 1.33em;  font-style:italic}
+.CtxtMenu_MenuRule {  border-top: 1px solid #DDDDDD;  margin: 4px 3px;}
+.CtxtMenu_MenuDisabled {  color:GrayText}
+.CtxtMenu_MenuActive {  background-color: #606872;  color: white;}
+.CtxtMenu_MenuDisabled:focus {  background-color: #E8E8E8}
+.CtxtMenu_MenuLabel:focus {  background-color: #E8E8E8}
+.CtxtMenu_ContextMenu:focus {  outline:none}
+.CtxtMenu_ContextMenu .CtxtMenu_MenuItem:focus {  outline:none}
+.CtxtMenu_SelectionMenu {  position:relative; float:left;  border-bottom: none; -webkit-box-shadow:none; -webkit-border-radius:0px; }
+.CtxtMenu_SelectionItem {  padding-right: 1em;}
+.CtxtMenu_Selection {  right: 40%; width:50%; }
+.CtxtMenu_SelectionBox {  padding: 0em; max-height:20em; max-width: none;  background-color:#FFFFFF;}
+.CtxtMenu_SelectionDivider {  clear: both; border-top: 2px solid #000000;}
+.CtxtMenu_Menu .CtxtMenu_MenuClose {  top:-10px; left:-10px}
+</style><style id="MJX-CHTML-styles">
+mjx-container[jax="CHTML"] {
+  line-height: 0;
+}
+
+mjx-container [space="1"] {
+  margin-left: .111em;
+}
+
+mjx-container [space="2"] {
+  margin-left: .167em;
+}
+
+mjx-container [space="3"] {
+  margin-left: .222em;
+}
+
+mjx-container [space="4"] {
+  margin-left: .278em;
+}
+
+mjx-container [space="5"] {
+  margin-left: .333em;
+}
+
+mjx-container [rspace="1"] {
+  margin-right: .111em;
+}
+
+mjx-container [rspace="2"] {
+  margin-right: .167em;
+}
+
+mjx-container [rspace="3"] {
+  margin-right: .222em;
+}
+
+mjx-container [rspace="4"] {
+  margin-right: .278em;
+}
+
+mjx-container [rspace="5"] {
+  margin-right: .333em;
+}
+
+mjx-container [size="s"] {
+  font-size: 70.7%;
+}
+
+mjx-container [size="ss"] {
+  font-size: 50%;
+}
+
+mjx-container [size="Tn"] {
+  font-size: 60%;
+}
+
+mjx-container [size="sm"] {
+  font-size: 85%;
+}
+
+mjx-container [size="lg"] {
+  font-size: 120%;
+}
+
+mjx-container [size="Lg"] {
+  font-size: 144%;
+}
+
+mjx-container [size="LG"] {
+  font-size: 173%;
+}
+
+mjx-container [size="hg"] {
+  font-size: 207%;
+}
+
+mjx-container [size="HG"] {
+  font-size: 249%;
+}
+
+mjx-container [width="full"] {
+  width: 100%;
+}
+
+mjx-box {
+  display: inline-block;
+}
+
+mjx-block {
+  display: block;
+}
+
+mjx-itable {
+  display: inline-table;
+}
+
+mjx-row {
+  display: table-row;
+}
+
+mjx-row > * {
+  display: table-cell;
+}
+
+mjx-mtext {
+  display: inline-block;
+}
+
+mjx-mstyle {
+  display: inline-block;
+}
+
+mjx-merror {
+  display: inline-block;
+  color: red;
+  background-color: yellow;
+}
+
+mjx-mphantom {
+  visibility: hidden;
+}
+
+_::-webkit-full-page-media, _:future, :root mjx-container {
+  will-change: opacity;
+}
+
+mjx-assistive-mml {
+  position: absolute !important;
+  top: 0px;
+  left: 0px;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 1px 0px 0px 0px !important;
+  border: 0px !important;
+  display: block !important;
+  width: auto !important;
+  overflow: hidden !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+mjx-assistive-mml[display="block"] {
+  width: 100% !important;
+}
+
+mjx-c::before {
+  display: block;
+  width: 0;
+}
+
+.MJX-TEX {
+  font-family: MJXZERO, MJXTEX;
+}
+
+.TEX-B {
+  font-family: MJXZERO, MJXTEX-B;
+}
+
+.TEX-I {
+  font-family: MJXZERO, MJXTEX-I;
+}
+
+.TEX-MI {
+  font-family: MJXZERO, MJXTEX-MI;
+}
+
+.TEX-BI {
+  font-family: MJXZERO, MJXTEX-BI;
+}
+
+.TEX-S1 {
+  font-family: MJXZERO, MJXTEX-S1;
+}
+
+.TEX-S2 {
+  font-family: MJXZERO, MJXTEX-S2;
+}
+
+.TEX-S3 {
+  font-family: MJXZERO, MJXTEX-S3;
+}
+
+.TEX-S4 {
+  font-family: MJXZERO, MJXTEX-S4;
+}
+
+.TEX-A {
+  font-family: MJXZERO, MJXTEX-A;
+}
+
+.TEX-C {
+  font-family: MJXZERO, MJXTEX-C;
+}
+
+.TEX-CB {
+  font-family: MJXZERO, MJXTEX-CB;
+}
+
+.TEX-FR {
+  font-family: MJXZERO, MJXTEX-FR;
+}
+
+.TEX-FRB {
+  font-family: MJXZERO, MJXTEX-FRB;
+}
+
+.TEX-SS {
+  font-family: MJXZERO, MJXTEX-SS;
+}
+
+.TEX-SSB {
+  font-family: MJXZERO, MJXTEX-SSB;
+}
+
+.TEX-SSI {
+  font-family: MJXZERO, MJXTEX-SSI;
+}
+
+.TEX-SC {
+  font-family: MJXZERO, MJXTEX-SC;
+}
+
+.TEX-T {
+  font-family: MJXZERO, MJXTEX-T;
+}
+
+.TEX-V {
+  font-family: MJXZERO, MJXTEX-V;
+}
+
+.TEX-VB {
+  font-family: MJXZERO, MJXTEX-VB;
+}
+
+mjx-stretchy-v mjx-c, mjx-stretchy-h mjx-c {
+  font-family: MJXZERO, MJXTEX-S1, MJXTEX-S4, MJXTEX, MJXTEX-A ! important;
+}
+
+@font-face /* 0 */ {
+  font-family: MJXZERO;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Zero.woff") format("woff");
+}
+
+@font-face /* 1 */ {
+  font-family: MJXTEX;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff");
+}
+
+@font-face /* 2 */ {
+  font-family: MJXTEX-B;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Bold.woff") format("woff");
+}
+
+@font-face /* 3 */ {
+  font-family: MJXTEX-I;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff");
+}
+
+@font-face /* 4 */ {
+  font-family: MJXTEX-MI;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Italic.woff") format("woff");
+}
+
+@font-face /* 5 */ {
+  font-family: MJXTEX-BI;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-BoldItalic.woff") format("woff");
+}
+
+@font-face /* 6 */ {
+  font-family: MJXTEX-S1;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size1-Regular.woff") format("woff");
+}
+
+@font-face /* 7 */ {
+  font-family: MJXTEX-S2;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size2-Regular.woff") format("woff");
+}
+
+@font-face /* 8 */ {
+  font-family: MJXTEX-S3;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size3-Regular.woff") format("woff");
+}
+
+@font-face /* 9 */ {
+  font-family: MJXTEX-S4;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size4-Regular.woff") format("woff");
+}
+
+@font-face /* 10 */ {
+  font-family: MJXTEX-A;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_AMS-Regular.woff") format("woff");
+}
+
+@font-face /* 11 */ {
+  font-family: MJXTEX-C;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Regular.woff") format("woff");
+}
+
+@font-face /* 12 */ {
+  font-family: MJXTEX-CB;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Bold.woff") format("woff");
+}
+
+@font-face /* 13 */ {
+  font-family: MJXTEX-FR;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Fraktur-Regular.woff") format("woff");
+}
+
+@font-face /* 14 */ {
+  font-family: MJXTEX-FRB;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Fraktur-Bold.woff") format("woff");
+}
+
+@font-face /* 15 */ {
+  font-family: MJXTEX-SS;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Regular.woff") format("woff");
+}
+
+@font-face /* 16 */ {
+  font-family: MJXTEX-SSB;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Bold.woff") format("woff");
+}
+
+@font-face /* 17 */ {
+  font-family: MJXTEX-SSI;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Italic.woff") format("woff");
+}
+
+@font-face /* 18 */ {
+  font-family: MJXTEX-SC;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Script-Regular.woff") format("woff");
+}
+
+@font-face /* 19 */ {
+  font-family: MJXTEX-T;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Typewriter-Regular.woff") format("woff");
+}
+
+@font-face /* 20 */ {
+  font-family: MJXTEX-V;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Vector-Regular.woff") format("woff");
+}
+
+@font-face /* 21 */ {
+  font-family: MJXTEX-VB;
+  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Vector-Bold.woff") format("woff");
+}
+</style><style type="text/css">.CtxtMenu_InfoClose {  top:.2em; right:.2em;}
+.CtxtMenu_InfoContent {  overflow:auto; text-align:left; font-size:80%;  padding:.4em .6em; border:1px inset; margin:1em 0px;  max-height:20em; max-width:30em; background-color:#EEEEEE;  white-space:normal;}
+.CtxtMenu_Info.CtxtMenu_MousePost {outline:none;}
+.CtxtMenu_Info {  position:fixed; left:50%; width:auto; text-align:center;  border:3px outset; padding:1em 2em; background-color:#DDDDDD;  color:black;  cursor:default; font-family:message-box; font-size:120%;  font-style:normal; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 15px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius:15px;               /* Safari and Chrome */  -moz-border-radius:15px;                  /* Firefox */  -khtml-border-radius:15px;                /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */  filter:progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color="gray", Positive="true"); /* IE */}
+</style><style type="text/css">.CtxtMenu_MenuClose {  position:absolute;  cursor:pointer;  display:inline-block;  border:2px solid #AAA;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  font-family: "Courier New", Courier;  font-size:24px;  color:#F0F0F0}
+.CtxtMenu_MenuClose span {  display:block; background-color:#AAA; border:1.5px solid;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  line-height:0;  padding:8px 0 6px     /* may need to be browser-specific */}
+.CtxtMenu_MenuClose:hover {  color:white!important;  border:2px solid #CCC!important}
+.CtxtMenu_MenuClose:hover span {  background-color:#CCC!important}
+.CtxtMenu_MenuClose:hover:focus {  outline:none}
+</style><style type="text/css">.CtxtMenu_Menu {  position:absolute;  background-color:white;  color:black;  width:auto; padding:5px 0px;  border:1px solid #CCCCCC; margin:0; cursor:default;  font: menu; text-align:left; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 5px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius: 5px;             /* Safari and Chrome */  -moz-border-radius: 5px;                /* Firefox */  -khtml-border-radius: 5px;              /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */}
+.CtxtMenu_MenuItem {  padding: 1px 2em;  background:transparent;}
+.CtxtMenu_MenuArrow {  position:absolute; right:.5em; padding-top:.25em; color:#666666;  font-family: null; font-size: .75em}
+.CtxtMenu_MenuActive .CtxtMenu_MenuArrow {color:white}
+.CtxtMenu_MenuArrow.CtxtMenu_RTL {left:.5em; right:auto}
+.CtxtMenu_MenuCheck {  position:absolute; left:.7em;  font-family: null}
+.CtxtMenu_MenuCheck.CtxtMenu_RTL { right:.7em; left:auto }
+.CtxtMenu_MenuRadioCheck {  position:absolute; left: .7em;}
+.CtxtMenu_MenuRadioCheck.CtxtMenu_RTL {  right: .7em; left:auto}
+.CtxtMenu_MenuInputBox {  padding-left: 1em; right:.5em; color:#666666;  font-family: null;}
+.CtxtMenu_MenuInputBox.CtxtMenu_RTL {  left: .1em;}
+.CtxtMenu_MenuComboBox {  left:.1em; padding-bottom:.5em;}
+.CtxtMenu_MenuSlider {  left: .1em;}
+.CtxtMenu_SliderValue {  position:absolute; right:.1em; padding-top:.25em; color:#333333;  font-size: .75em}
+.CtxtMenu_SliderBar {  outline: none; background: #d3d3d3}
+.CtxtMenu_MenuLabel {  padding: 1px 2em 3px 1.33em;  font-style:italic}
+.CtxtMenu_MenuRule {  border-top: 1px solid #DDDDDD;  margin: 4px 3px;}
+.CtxtMenu_MenuDisabled {  color:GrayText}
+.CtxtMenu_MenuActive {  background-color: #606872;  color: white;}
+.CtxtMenu_MenuDisabled:focus {  background-color: #E8E8E8}
+.CtxtMenu_MenuLabel:focus {  background-color: #E8E8E8}
+.CtxtMenu_ContextMenu:focus {  outline:none}
+.CtxtMenu_ContextMenu .CtxtMenu_MenuItem:focus {  outline:none}
+.CtxtMenu_SelectionMenu {  position:relative; float:left;  border-bottom: none; -webkit-box-shadow:none; -webkit-border-radius:0px; }
+.CtxtMenu_SelectionItem {  padding-right: 1em;}
+.CtxtMenu_Selection {  right: 40%; width:50%; }
+.CtxtMenu_SelectionBox {  padding: 0em; max-height:20em; max-width: none;  background-color:#FFFFFF;}
+.CtxtMenu_SelectionDivider {  clear: both; border-top: 2px solid #000000;}
+.CtxtMenu_Menu .CtxtMenu_MenuClose {  top:-10px; left:-10px}
+</style></head>
+<body>
+<div class="container">
+<div class="header-card">
+<div class="header-top">
+<div>
+<span class="badge-type">True / False Practice</span>
+<h1 id="main-title">SaYar Ngwe Htun Soe G-12 PHYSICS [SECTION-A] — True / False Questions</h1>
+<div class="subtitle" id="chapter-subtitle">Chapter 13 [ Modern Physics ]</div>
+</div>
+</div>
+</div>
+<div class="chapter-bar">
+<div class="chapter-select-row">
+<label for="chapter-select">📚 အခန်းရွေးရန်:</label>
+<select id="chapter-select"><option value="1">Chapter 1: ROTATIONAL MOTION (18 ပုဒ်)</option><option value="2">CHAPTER 2 [ FORCES IN CIRCULAR MOTION ] (15 ပုဒ်)</option><option value="3">Chapter 3 [ FLUID DYNAMIC ] (5 ပုဒ်)</option><option value="4">CHAPTER 4 [ SOURCES OF ENERGY AND ENVIROMENTAL IMPACTS] (18 ပုဒ်)</option><option value="5">Chapter 5 [HEAT TRANSFER AND THERMODYNAMICS ] (17 ပုဒ်)</option><option value="6">Chapter 6 [EFFECTS AND CHARACTERISTICS OF SOUND] (15 ပုဒ်)</option><option value="7">Chapter 7 [APPLICATIONS OF LIGHT AND OPTICAL INSTRUMENTS] (21 ပုဒ်)</option><option value="8">Chapter 8 [ INTERFERENCE AND DIFFRACTION OF LIGHT ] (54 ပုဒ်)</option><option value="9">Chapter 9 [ CAPACITOR AND CAPACITANCE ] (18 ပုဒ်)</option><option value="10">Chapter 10 [ ELECTRICAL ENERGY, POWER AND HEATING EFFECT OF ELECTRIC CURRENT ] (18 ပုဒ်)</option><option value="11">Chapter 11 [ ELECTROMAGNETIC INDUCTION, GENERATION AND DISTRIBUTION OF ELECTRICITY ] (18 ပုဒ်)</option><option value="12">Chapter 12 [ DIGITAL ELECTRONICS AND COMMUNICATION SYSTEM ] (19 ပုဒ်)</option><option selected="" value="13">Chapter 13 [ Modern Physics ] (17 ပုဒ်)</option></select>
+</div>
+<div class="pill-scroll" id="chapter-pills"><button class="ch-pill has-q" data-ch="1" type="button">Ch 1 (18)</button><button class="ch-pill has-q" data-ch="2" type="button">Ch 2 (15)</button><button class="ch-pill has-q" data-ch="3" type="button">Ch 3 (5)</button><button class="ch-pill has-q" data-ch="4" type="button">Ch 4 (18)</button><button class="ch-pill has-q" data-ch="5" type="button">Ch 5 (17)</button><button class="ch-pill has-q" data-ch="6" type="button">Ch 6 (15)</button><button class="ch-pill has-q" data-ch="7" type="button">Ch 7 (21)</button><button class="ch-pill has-q" data-ch="8" type="button">Ch 8 (54)</button><button class="ch-pill has-q" data-ch="9" type="button">Ch 9 (18)</button><button class="ch-pill has-q" data-ch="10" type="button">Ch 10 (18)</button><button class="ch-pill has-q" data-ch="11" type="button">Ch 11 (18)</button><button class="ch-pill has-q" data-ch="12" type="button">Ch 12 (19)</button><button class="ch-pill has-q active" data-ch="13" type="button">Ch 13 (17)</button></div>
+</div>
+<div class="status-bar">
+<input id="student-name" placeholder="ကျောင်းသား/သူ အမည် ရိုက်ထည့်ပါ..." type="text"/>
+<div class="score-pill" id="score-pill">ရမှတ်: 0 / 17</div>
+<div class="progress-wrap"><div class="progress-fill" id="progress-fill" style="width: 0%;"></div></div>
+</div>
+<div id="quiz-container"></div>
+<div class="summary-card" id="summary-card">
+<div id="summary-text" style="font-size:15px; font-weight:700; color:#e2e8f0;">ဖြေဆိုပြီး: 0 / 17 ပုဒ်</div>
+<div class="summary-actions">
+<button class="btn-primary" data-action="copy-score" type="button">📋 ရမှတ်ကို ကူးယူမည်</button>
+<button class="btn-secondary" data-action="reset-quiz" type="button">🔄 ပြန်လည်ဖြေဆိုမည်</button>
+</div>
+</div>
+</div>
+<div class="toast" id="toast" style="display: none;">✓ Chapter 13 ထဲသို့ 17 ပုဒ် ထည့်သွင်းပြီးပါပြီ</div>
+<script id="quiz-data-store" type="application/json">{
+  "quizTitle": "SaYar Ngwe Htun Soe G-12 PHYSICS [SECTION-A] — True / False Questions",
+  "currentChapter": "13",
+  "chapters": {
+    "1": {
+      "title": "Chapter 1: ROTATIONAL MOTION",
+      "questions": [
+        {
+          "q": "The two acceleration vectors  aT and aC  are perpendicular to each other.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The tangential acceleration is present in nonuniform circular motion.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "In a uniform circular motion, the magnitude of the velocity remains constant, but the direction of the velocity continuously changes.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "In rotational motion, the object rotates about an axis.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Angular velocity and angular acceleration are scalar quantities.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Every particle on the rigid body has the same angular speed.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Centripetal acceleration is present only in uniform circular motion.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A rigid body is a body that does not deform or change shape.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "When the angular velocity is increasing, the angular acceleration vector points in the same direction as the angular velocity.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "In uniform circular motion, the angular speed of the object is constant.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "If an object rotates with constant angular velocity, its acceleration is zero.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The centripetal acceleration and linear velocity are perpendicular to each other at every point in the path.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Angular velocity and angular acceleration are scalar quantities.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Centripetal acceleration is present in both uniform and nonuniform circular motion.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Angular velocity is the rate of rotation with respect to displacement.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "In a circular motion, the object just moves in a circle.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "In uniform circular motion, it has both tangential acceleration and centripetal acceleration.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "In uniform circular motion, the velocity of an object changes due to a continuous change in direction, even though its speed stays constant.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    "2": {
+      "title": "CHAPTER 2 [ FORCES IN CIRCULAR MOTION ]",
+      "questions": [
+        {
+          "q": "The normal force FN exerted by a banked road is parallel to the road.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "When a skater form a circle, he has to lean outwards.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The centripetal force is the force acting towards the centre of curvature.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Centripetal force is the force acting on an object in circular motion which is directed towards the axis of rotation or centre of curvature.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Inertia causes objects to move in a circle.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Centrifugal force in circular motion is a real force.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A centripetal force makes the object to turn a curved path.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "In the present of centripetal force, the object would move along a circle.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A ball attached to a string and whirled around a vertical circle experiences a net downward force at the bottom of the arc.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Banking of roads involves lowering the outer edge of the curved road relative to the inner edge.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "When whirling a body attached to a string, the tension force behaves as a centripetal force.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The centrifugal force is not a real force.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Centrifugal force in a circular motion is not a real force.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A satellite orbiting a planet is supported by the centrifugal force.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "An electron orbiting the nucleus is supported by the centrifugal force.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    "3": {
+      "title": "Chapter 3 [ FLUID DYNAMIC ]",
+      "questions": [
+        {
+          "q": "The oil used in the motor car's brake system is compressible.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The viscosity of gases increases with an increase in temperature.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The viscosity of liquids increases rapidly with an increase in temperature.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Cohesion refers to forces between molecules of different substances.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Motor car brake oil is considered to be compressible.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    "4": {
+      "title": "CHAPTER 4 [ SOURCES OF ENERGY AND ENVIROMENTAL IMPACTS]",
+      "questions": [
+        {
+          "q": "Wind energy is the kinetic energy of air in motion.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Fossil fuels are renewable sources of energy.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Solar energy is indeed classified as a type of non-renewable energy.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Renewable energy sources do not pollute the environment.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Biomass contains stored chemical energy.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Energy demand is increased year by year.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Due to less emission of greenhouse gases, solar energy can also improve air quality.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Nuclear energy is a renewable energy source.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Solar cell generates electricity using a chemical reaction.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The tidal energy is produced by the difference in sea levels.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Renewable energy sources are finite and cannot be replenished once consumed.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "At the earth's surface solar radiation has an intensity of approximately                   1350 W m².",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "If the height of waterfall of hydroelectric power plant, is increased,the available output power will be decreased.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Sun is one of the most powerful non-renewable sources of energy.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Solar energy is a type of non-renewable energy.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A solar cell is basically a p-n junction diode.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The tidal energy is produced by the difference in sea levels.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Fossil fuels are replenished quickly enough to be considered a renewable energy source.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    "5": {
+      "title": "Chapter 5 [HEAT TRANSFER AND THERMODYNAMICS ]",
+      "questions": [
+        {
+          "q": "Convection occurs only in a liquid or a gas, never in a solid.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Heat radiation does not require a material medium.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Heat conduction represents a form of energy transfer.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Heat can transfer between two systems that are the same temperature.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "An isochoric process occurs at constant pressure.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Some of the weather conditions are created by heat radiation.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The change in internal energy of a system is, U = Q + W.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Some of the weather conditions are created by heat radiation.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Heat radiation is a transfer of heat that require a material medium.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Heat conduction occurs only in a liquid or a gas, never in a solid.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The first law of thermodynamics is an application of the conservation of energy for heat and thermodynamic process.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "In a gasoline engine, the combustion occurs explosively by an electric spark during the explosion process, while the piston does not move.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The major heat transfer in human beings is due to the flow of warm blood.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The internal energy of ideal gases depends only on volume.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Heat convection occurs only in a liquid or a gas, never in a solid.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The blackbody is a perfect absorber of radiation.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Conduction is the transfer of heat through direct contact between particles of a substance.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    "6": {
+      "title": "Chapter 6 [EFFECTS AND CHARACTERISTICS OF SOUND]",
+      "questions": [
+        {
+          "q": "The intensity of an echo is less than that of the original sound.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Sound travels at different speeds depending on the medium through which it passes.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "An echo is repetition of sound due to the vibration of sound.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Ultrasound cannot be heard by human ear",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Sound intensity is a direct measure of the energy reaching an ear drum.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The speed of sound is higher in liquids than solids.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The upper limit of audibility is about 200,000 Hz.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The speed of sound is the same for different media.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "If the amplitude of the sound wave is doubled, the intensity becomes eigth times greater.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Echoes can be heard separately from the original sound when the source of the sound is much closer to observer than to the reflecting surface.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Reflection of sound does not obey the laws of reflection.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The intensity of a wave is inversely proportional to the square of the amplitude of the wave.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Doppler ultrasound is a technique that is used to examine blood flow.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Sound waves can travel through a vacuum.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The Doppler effect occurs only when the source of sound is moving, not the listener.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    "7": {
+      "title": "Chapter 7 [APPLICATIONS OF LIGHT AND OPTICAL INSTRUMENTS]",
+      "questions": [
+        {
+          "q": "It is not true that luminous flux (luminous power) is measured in lumen ( lm ).",
+          "ans": "False",
+          "exp": "Original statement: Luminous flux (luminous power) is measured in lumen ( lm ).",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that human eye is more sensitive to greenlight compared to other colors.",
+          "ans": "False",
+          "exp": "Original statement: Human eye is more sensitive to greenlight compared to other colors.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "An aperture is a circular opening through which the light.light passes.",
+          "ans": "True",
+          "exp": "Original statement: An aperture is a circular opening through which the light.light passes.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A camera is an optical.. instrument that records an image of an object.",
+          "ans": "True",
+          "exp": "Original statement: A camera is an optical.. instrument that records an image of an object.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that the lens in a compound microscope nearer the object is called the objective",
+          "ans": "False",
+          "exp": "Original statement: The lens in a compound microscope nearer the object is called the objective",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The lens nearer the object is called the objective..",
+          "ans": "True",
+          "exp": "Original statement: The lens nearer the object is called the objective..",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The pupil automatically dilates in dim light and contracts..in bright light.",
+          "ans": "True",
+          "exp": "Original statement: The pupil automatically dilates in dim light and contracts..in bright light.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The fibre optics works on the principle of total internal reflection.",
+          "ans": "True",
+          "exp": "Original statement: The fibre optics works on the principle of total internal reflection.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that one of the unique properties of a laser beam is coherence..",
+          "ans": "False",
+          "exp": "Original statement: One of the unique properties of a laser beam is coherence..",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that the SI unit for illuminance is lux (lx). 1 lx is equal to one.. lm m2.",
+          "ans": "False",
+          "exp": "Original statement: The SI unit for illuminance is lux (lx). 1 lx is equal to one.. lm m2.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that the film consists of a thin layer of chemical compounds of silver.",
+          "ans": "False",
+          "exp": "Original statement: The film consists of a thin layer of chemical compounds of silver.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that the pupil..in the eye is similar to the aperture in the camera.",
+          "ans": "False",
+          "exp": "Original statement: The pupil..in the eye is similar to the aperture in the camera.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that in the terrestrial telescope a concave.lens is used as an eyepiece to produce an erect final image.",
+          "ans": "False",
+          "exp": "Original statement: In the terrestrial telescope a concave.lens is used as an eyepiece to produce an erect final image.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The Iris. is the coloured portion of the eye and controls the amount of light entering the eye.",
+          "ans": "True",
+          "exp": "Original statement: The Iris. is the coloured portion of the eye and controls the amount of light entering the eye.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The magnifying power increases, the sharpness..of images is reduced.",
+          "ans": "True",
+          "exp": "Original statement: The magnifying power increases, the sharpness..of images is reduced.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The shutter speed.. is expressed in terms of the exposure time.",
+          "ans": "True",
+          "exp": "Original statement: The shutter speed.. is expressed in terms of the exposure time.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that illuminance Ev is the total Luminous flux.. incident on a surface per unit area.",
+          "ans": "False",
+          "exp": "Original statement: Illuminance Ev is the total Luminous flux.. incident on a surface per unit area.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The following statement is false: A Prism or grating can disperse light into its wavelength components.",
+          "ans": "False",
+          "exp": "Original statement: A Prism or grating can disperse light into its wavelength components.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that the aperture can be made wide or narrow by adjusting the diaphragm.",
+          "ans": "False",
+          "exp": "Original statement: The aperture can be made wide or narrow by adjusting the diaphragm.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The aperture..is a circular opening through which the light passes.",
+          "ans": "True",
+          "exp": "Original statement: The aperture..is a circular opening through which the light passes.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that the component of a camera that regulates the amount of light entering is known as the diaphragm..",
+          "ans": "False",
+          "exp": "Original statement: The component of a camera that regulates the amount of light entering is known as the diaphragm..",
+          "options": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    "8": {
+      "title": "Chapter 8 [ INTERFERENCE AND DIFFRACTION OF LIGHT ]",
+      "questions": [
+        {
+          "q": "It is not true that the angular position of a point of a periodic wave is known as thephase angle",
+          "ans": "False",
+          "exp": "Original statement: The angular position of a point of a periodic wave is known as thephase angle",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that wavefront is always perpendicular to the direction of propagation",
+          "ans": "False",
+          "exp": "Original statement: Wavefront is always perpendicular to the direction of propagation",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The angular position of a periodic wave is known as the phase.angle.",
+          "ans": "True",
+          "exp": "Original statement: The angular position of a periodic wave is known as the phase.angle.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A wavefront is a locus of all points having the same phase..in the wave.",
+          "ans": "True",
+          "exp": "Original statement: A wavefront is a locus of all points having the same phase..in the wave.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Bright fringe has maximum..intensity.",
+          "ans": "True",
+          "exp": "Original statement: Bright fringe has maximum..intensity.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "There are two types of wavefront; plane wavefront and spherical..wavefront.",
+          "ans": "True",
+          "exp": "Original statement: There are two types of wavefront; plane wavefront and spherical..wavefront.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The angular position of a point of a periodic wave is known as the phase angle",
+          "ans": "True",
+          "exp": "Original statement: The angular position of a point of a periodic wave is known as the phase angle",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that the angular position of a point of a periodic wave is the phase angle",
+          "ans": "False",
+          "exp": "Original statement: The angular position of a point of a periodic wave is the phase angle",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Bright and dark fringes are formed alternately..",
+          "ans": "True",
+          "exp": "Original statement: Bright and dark fringes are formed alternately..",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Monochromatic.. light means that it has a single wavelength.",
+          "ans": "True",
+          "exp": "Original statement: Monochromatic.. light means that it has a single wavelength.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "When light passes through a small opening or around an obstacle, it spreads out, a phenomenon known as diffraction..",
+          "ans": "True",
+          "exp": "Original statement: When light passes through a small opening or around an obstacle, it spreads out, a phenomenon known as diffraction..",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The distance between two adjacent bright (or dark) fringes is called Fringe width",
+          "ans": "True",
+          "exp": "Original statement: The distance between two adjacent bright (or dark) fringes is called Fringe width",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The following statement is false: A diffraction grating can disperse light into its wavelength components.",
+          "ans": "False",
+          "exp": "Original statement: A diffraction grating can disperse light into its wavelength components.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Distance between two Adjacent.. bright (or dark) fringes is called the fringe width.",
+          "ans": "True",
+          "exp": "Original statement: Distance between two Adjacent.. bright (or dark) fringes is called the fringe width.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Wavefront.. is always perpendicular to the direction of propagation (or) rays.",
+          "ans": "True",
+          "exp": "Original statement: Wavefront.. is always perpendicular to the direction of propagation (or) rays.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that an optical device used to separate light into its component wavelengths by diffraction is called diffraction. grating.",
+          "ans": "False",
+          "exp": "Original statement: An optical device used to separate light into its component wavelengths by diffraction is called diffraction. grating.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Huygens' principle states that every point on a wavefront may be considered as a source of secondary wavelets...",
+          "ans": "True",
+          "exp": "Original statement: Huygens' principle states that every point on a wavefront may be considered as a source of secondary wavelets...",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The following statement is false: A wavefront is defined as a surface associated with a propagating wave which is a locus of all points in the wave that have the same phase",
+          "ans": "False",
+          "exp": "Original statement: A wavefront is defined as a surface associated with a propagating wave which is a locus of all points in the wave that have the same phase",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The spherical wavefront from a source transforms into plane wavefront when it is far. from the source.",
+          "ans": "True",
+          "exp": "Original statement: The spherical wavefront from a source transforms into plane wavefront when it is far. from the source.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The phase angle is the position of a point on a reference circle of a waveform at an instant.",
+          "ans": "True",
+          "exp": "Original statement: The phase angle is the position of a point on a reference circle of a waveform at an instant.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The angular. position of a point of a periodic wave is known as the phase angle.",
+          "ans": "True",
+          "exp": "Original statement: The angular. position of a point of a periodic wave is known as the phase angle.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "If phase difference are 0, 2, 4 , 6 , these two positions are in phase",
+          "ans": "True",
+          "exp": "Original statement: If phase difference are 0, 2, 4 , 6 , these two positions are in phase",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "If phase difference are , 3, 5, these two positions are completely out of phase.",
+          "ans": "True",
+          "exp": "Original statement: If phase difference are , 3, 5, these two positions are completely out of phase.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "If path difference are, 0, , 2 , 3 , …, it is said in phase.",
+          "ans": "True",
+          "exp": "Original statement: If path difference are, 0, , 2 , 3 , …, it is said in phase.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that the relation between phase difference and path difference is delta phi = 2 pi/ lambda delta x..",
+          "ans": "False",
+          "exp": "Original statement: The relation between phase difference and path difference is delta phi = 2 pi/ lambda delta x..",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Interference of light waves is defined as the modification in the distribution of light energy (intensity) when two or more waves superimpose. each other.",
+          "ans": "True",
+          "exp": "Original statement: Interference of light waves is defined as the modification in the distribution of light energy (intensity) when two or more waves superimpose. each other.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that if light waves interfere. with one another, the maximum and the minimum intensity of light are obtained alternatively.",
+          "ans": "False",
+          "exp": "Original statement: If light waves interfere. with one another, the maximum and the minimum intensity of light are obtained alternatively.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that to observe interference of light waves, the two sources of light must be coherent with respect to each other.",
+          "ans": "False",
+          "exp": "Original statement: To observe interference of light waves, the two sources of light must be coherent with respect to each other.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Young's double-slit experiment explains the interference. phenomenon of waves.",
+          "ans": "True",
+          "exp": "Original statement: Young's double-slit experiment explains the interference. phenomenon of waves.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The interference pattern consists of series of bright and dark parallel lines called fringes.",
+          "ans": "True",
+          "exp": "Original statement: The interference pattern consists of series of bright and dark parallel lines called fringes.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Constructive interference occurs at the centre of the screen and the bright. fringe appears.",
+          "ans": "True",
+          "exp": "Original statement: Constructive interference occurs at the centre of the screen and the bright. fringe appears.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that the bright fringe at centreof the screen is called central bright line.",
+          "ans": "False",
+          "exp": "Original statement: The bright fringe at centreof the screen is called central bright line.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that if the path difference is equal to an integral number of wavelengths (0, , 2, ...) the waves will interfere constructively, leading to a bright. fringe on the screen.",
+          "ans": "False",
+          "exp": "Original statement: If the path difference is equal to an integral number of wavelengths (0, , 2, ...) the waves will interfere constructively, leading to a bright. fringe on the screen.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "If the path difference is equal to a odd-integral number of half-wavelengths  the waves will interfere destructively, leading to a dark. fringe on the screen.",
+          "ans": "True",
+          "exp": "Original statement: If the path difference is equal to a odd-integral number of half-wavelengths  the waves will interfere destructively, leading to a dark. fringe on the screen.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that constructive. interference results in bright fringes.",
+          "ans": "False",
+          "exp": "Original statement: Constructive. interference results in bright fringes.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that destructive interference results in a dark fringe.",
+          "ans": "False",
+          "exp": "Original statement: Destructive interference results in a dark fringe.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that for bright fringe to be formed on the screen, the path difference is equal to an integral number of wavelengths...",
+          "ans": "False",
+          "exp": "Original statement: For bright fringe to be formed on the screen, the path difference is equal to an integral number of wavelengths...",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that the condition for dark fringe to be formed on the screen, the path difference is odd integral multiple of wavelengths",
+          "ans": "False",
+          "exp": "Original statement: The condition for dark fringe to be formed on the screen, the path difference is odd integral multiple of wavelengths",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that distance between two adjacent bright (or dark) fringes is called the fringe width.…",
+          "ans": "False",
+          "exp": "Original statement: Distance between two adjacent bright (or dark) fringes is called the fringe width.…",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "In Young's double slit experiment, bright fringe has maximum.. intensity.",
+          "ans": "True",
+          "exp": "Original statement: In Young's double slit experiment, bright fringe has maximum.. intensity.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "In Young's double slit experiment, intensity of dark fringe is zero",
+          "ans": "True",
+          "exp": "Original statement: In Young's double slit experiment, intensity of dark fringe is zero",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "If the violet light in Young's double slit experiment is replaced by red light, the fringe width will increase..",
+          "ans": "True",
+          "exp": "Original statement: If the violet light in Young's double slit experiment is replaced by red light, the fringe width will increase..",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Diffraction. is defined as the bending of waves around the comers of an obstacle (or) through an aperture into the region of geometrical shadow of the obstacle (or) aperture.",
+          "ans": "True",
+          "exp": "Original statement: Diffraction. is defined as the bending of waves around the comers of an obstacle (or) through an aperture into the region of geometrical shadow of the obstacle (or) aperture.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that in the diffraction, if the aperture is larger.. than the wavelength of light, the bending will be almost unnoticeable.",
+          "ans": "False",
+          "exp": "Original statement: In the diffraction, if the aperture is larger.. than the wavelength of light, the bending will be almost unnoticeable.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that the width of the central maximum depends on width of the slit. The narrower slit causes the wider.. central maximum.",
+          "ans": "False",
+          "exp": "Original statement: The width of the central maximum depends on width of the slit. The narrower slit causes the wider.. central maximum.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "When the slit width in a single slit experiment is reduced, the diffraction pattern will be larger",
+          "ans": "True",
+          "exp": "Original statement: When the slit width in a single slit experiment is reduced, the diffraction pattern will be larger",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The following statement is false: A diffraction grating is an optical device which consists of a large number of parallel slits of same width separated by equal opaque. spaces.",
+          "ans": "False",
+          "exp": "Original statement: A diffraction grating is an optical device which consists of a large number of parallel slits of same width separated by equal opaque. spaces.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The following statement is false: A diffraction grating can disperse light into its wavelengthcomponents.",
+          "ans": "False",
+          "exp": "Original statement: A diffraction grating can disperse light into its wavelengthcomponents.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Two types of grating are transmission grating and reflection. grating.",
+          "ans": "True",
+          "exp": "Original statement: Two types of grating are transmission grating and reflection. grating.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that the number of lines (or slits) per unit length (lines per cm) is called the grating constant...",
+          "ans": "False",
+          "exp": "Original statement: The number of lines (or slits) per unit length (lines per cm) is called the grating constant...",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that in the first order diffraction spectrum, longer wavelength (red light) diffracts at a greater.  angle than shorter wavelength (violet light).",
+          "ans": "False",
+          "exp": "Original statement: In the first order diffraction spectrum, longer wavelength (red light) diffracts at a greater.  angle than shorter wavelength (violet light).",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A compact disc is an example of reflection. gratings.",
+          "ans": "True",
+          "exp": "Original statement: A compact disc is an example of reflection. gratings.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The following statement is false: A grating with smaller grating constant produces … wider. diffraction pattern.",
+          "ans": "False",
+          "exp": "Original statement: A grating with smaller grating constant produces … wider. diffraction pattern.",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "It is not true that monochromatic light means that it has a single wavelength.",
+          "ans": "False",
+          "exp": "Original statement: Monochromatic light means that it has a single wavelength.",
+          "options": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    "9": {
+      "title": "Chapter 9 [ CAPACITOR AND CAPACITANCE ]",
+      "questions": [
+        {
+          "q": "For a vacuum, k =1 and for other insulating materials k >1.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "When one side of a capacitor holds a positive charge, the other side holds an equal negative charge.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A capacitor is an electrical device that stores electrical energy in the form of a magnetic field.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Variable capacitors mostly use air as the dielectric medium.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The capacitors can be used in both electrical and electronic applications.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A capacitor stores electrical energy in the form of a magnetic field.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "If one conductor of a capacitor has charge + Q the other has a - Q.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The dielectric strength of insulating materials is smaller than that of air.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A supercapacitor (SC) is also called an ultracapacitor.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The capacitance of a capacitor depends on the nature of the insulator between the two conductors of capacitor.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A capacitor stores electrical energy in the form of magnetic field.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The total capacitance of capacitors in parallel is equal to the sum of their individual capacitance.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Film capacitors and ceramic capacitors have positive and negative terminals.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Capacitors can also be used in a time-dependent circuit (timer circuit).",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A capacitor stores electrical energy in the form of an electric field.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The potential difference of the capacitor is twice the potential difference between two conductors of capacitor.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "When capacitors having different capacitances are connected in parallel, they have the same charge",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Capacitors in parallel have the same charge on each capacitor.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    "10": {
+      "title": "Chapter 10 [ ELECTRICAL ENERGY, POWER AND HEATING EFFECT OF ELECTRIC CURRENT ]",
+      "questions": [
+        {
+          "q": "A source of electromotive force has an external resistance.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The practical unit of electrical energy is the joule.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Electromotive force is measured in volts.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Electromotive force (emf) is the amount of energy provided by the battery per unit charge to move round the complete circuit.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A battery converts mechanical energy into electrical energy to provide electrical power.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A source of electromotive force has an internal resistance.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The sources of electromotive force convert energy from some other forms into electrical form.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Electricity is produced by chemical reaction in the battery.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Electromotive force is not actually a force.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The practical unit of electrical energy is joule (J).",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Electromotive force is measured in unit of volt (V).",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Electromotive force is measured in unit of joule (J).",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The voltage of a battery remains constant regardless of the current drawn from it.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The material used for fuse should have high melting point.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Electric stoves change heat energy into electrical energy.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A silver filament is used in an electric light bulb.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "When a current flows through the nichrome coil, it produces heat energy.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "When batteries are connected in series aiding, the total voltage is the sum of the individual voltages.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    "11": {
+      "title": "Chapter 11 [ ELECTROMAGNETIC INDUCTION, GENERATION AND DISTRIBUTION OF ELECTRICITY ]",
+      "questions": [
+        {
+          "q": "A transformer is used to change the voltage of an alternating current.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "In Myanmar, the prevalent AC line frequency is 50 Hz, while the standard voltage utilized for residential and commercial applications falls within the voltage of 220 V to 240 V.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The currents flow in little circles in the iron core are eddy currents.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Magnetic field strength is vector quantity.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A changing magnetic field could produce a current.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Current flowing in power transmission line is alternating current.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A transformer is used to change the voltage of a direct current.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The frequency of AC current is 50 Hz in US and 60 Hz in Europe.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Transformers work on AC, but not on DC,",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The current from the outlet of telephone charger is DC (direct current).",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A transformer is used to change the voltage of an alternating current.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "In an AC (alternating current) circuit, the current changes direction periodically.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "LEDs do not directly produce white light.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Only high current can be dangerous to human.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Lenz's law gives the direction of the induced emf.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The lamps are connected in parallel in the lighting circuit.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The direct current is a steady unidirectional current.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "According to Lenz's law, the direction of induced current resists the change causing it.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    "12": {
+      "title": "Chapter 12 [ DIGITAL ELECTRONICS AND COMMUNICATION SYSTEM ]",
+      "questions": [
+        {
+          "q": "The commonly used invisible light for LED is white light.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "LCDs consume much more power than the LEDs and gas-plasma displays.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "One advantage of LEDs is their common use with low voltage and high current.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Some active electrical components are transistors, LEDs and LDR.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "In the bright light, resistance of light dependent resistor (LDR) is low.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A normal diode allows current to flow in both directions.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The current flows through zener diode only in forward-bias mode.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Photodiodes work in forward biased mode.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "LEDs do not directly produce white light.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The resistance of the PTC (Positive Temperature Coefficient) thermistor decreases as temperature increases",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "XNOR gate produces a '0' when both inputs are different.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "In a digital system, information is represented using binary numbers, 0 and 1.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The current flows through zener diode only in forward-bias mode.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Zener diode allows current to flow in both directions.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Active electrical components require a power source to operate.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Liquid crystals do not emit light directly.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "LDR is also called light sensitive variable capacitor.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Light emitting diode can directly produce white light and invisible light.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A digital circuit uses 0s and 1s to represent data.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    },
+    "13": {
+      "title": "Chapter 13 [ Modern Physics ]",
+      "questions": [
+        {
+          "q": "An inertial frame is a frame of reference that has no acceleration.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Gamma rays can be deflected by electric and magnetic fields.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The term \"radioactivity\" is used to describe the rate at which a radioactive sample undergoes decay.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "A nuclear reaction is a process in which a beta radiation penetrates into a nucleus and changes its configure",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Activity of a radioactive sample decreases with time.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Positron is also called the antiparticle of proton.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "In beta minus decay, the atomic number of daughter nucleus increases by one.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "All elements in nature are not radioactive.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Gamma rays have no charge.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "An inertial frame is a frame of reference that has no acceleration.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Relativistic effect usually becomes negligible when speed of the system becomes comparable to the speed of light.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Alpha particles consist of two protons and two neutrons, making them identical to a helium nucleus.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "The wave nature of electrons is used instead of light in electron microscope.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Alpha rays can be deflected by electric and magnetic fields.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Beta rays are less penetrating than alpha rays.",
+          "ans": "False",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Shielding is a protective barrier, usually a dense material.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "q": "Beta particles are high-energy electrons or positrons emitted during radioactive decay.",
+          "ans": "True",
+          "exp": "",
+          "options": [
+            "True",
+            "False"
+          ]
+        }
+      ]
+    }
+  }
+}</script>
+<script>
+  function cleanNlmLine(line) {
+    let s = line.trim();
+    s = s.replace(/^#{1,6}\s*/, '');
+    s = s.replace(/^[*•-]\s+/, '');
+    s = s.replace(/\[\d+(?:\s*,\s*\d+)*\]/g, '');
+    s = s.replace(/\*\*/g, '');
+    s = s.replace(/\\\\\(/g, '\\(').replace(/\\\\\)/g, '\\)');
+    return s.trim();
+  }
+
+  function renderMath(el) {
+    if (!el) return;
+    const run = function() {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+        window.MathJax.typesetPromise([el]).catch(function() {});
+      }
+    };
+    if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+      window.MathJax.startup.promise.then(run);
+    } else {
+      setTimeout(run, 250);
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2400);
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function exportCleanHtml(isStudentMode, filename) {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('mjx-container').forEach(el => el.remove());
+    const store = clone.querySelector('#quiz-data-store');
+    if (store) {
+      store.textContent = JSON.stringify(appData, null, 2).replace(/<\//g, '<\\/');
+    }
+    const qContainer = clone.querySelector('#quiz-container');
+    if (qContainer) qContainer.innerHTML = '';
+    const examSheet = clone.querySelector('#exam-paper-sheet');
+    if (examSheet) examSheet.innerHTML = '';
+    const modal = clone.querySelector('#teacher-modal');
+    if (modal) {
+      if (isStudentMode) {
+        modal.remove();
+      } else {
+        modal.classList.remove('open');
+      }
+    }
+    if (isStudentMode) {
+      clone.querySelectorAll('.teacher-only').forEach(el => el.remove());
+    }
+    const htmlStr = '<!DOCTYPE html>\n<html lang="en">\n' + clone.innerHTML + '\n</html>';
+    const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast('✓ ' + filename + ' ကို Download ဆွဲပြီးပါပြီ');
+  }
+
+  const DATA_STORAGE_KEY = 'g12_physics_tf_autosave_v1';
+  const embeddedAppData = JSON.parse(document.getElementById('quiz-data-store').textContent);
+  let appData = embeddedAppData;
+  try {
+    const saved = localStorage.getItem(DATA_STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && parsed.chapters && parsed.quizTitle) appData = parsed;
+    }
+  } catch (err) { console.warn('Auto-save restore unavailable:', err); }
+
+  function persistAppData(showNotice = false) {
+    try {
+      localStorage.setItem(DATA_STORAGE_KEY, JSON.stringify(appData));
+      const status = document.getElementById('autosave-status');
+      if (status) status.textContent = '✓ Auto-save သိမ်းပြီး';
+      if (showNotice) showToast('✓ ပြင်ဆင်ချက်များကို Auto-save လုပ်ပြီးပါပြီ');
+      return true;
+    } catch (err) {
+      const status = document.getElementById('autosave-status');
+      if (status) status.textContent = '⚠️ Auto-save မရပါ — Backup JSON သိမ်းပါ';
+      return false;
+    }
+  }
+
+  function downloadBlob(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  let userAnswers = {};
+  let undoBackup = null;
+  let parsedNlmBuffer = [];
+
+  // Exam Generator State
+  let generatedExamSections = []; // [{ chKey, chTitle, items: [{ num, q, ans, exp }] }]
+  let examViewMode = 'questions'; // 'questions' | 'answers'
+  let lastPickedSignatures = new Set(); // Helps avoid immediate repeats on consecutive shuffles
+
+  function getCurChObj() {
+    return appData.chapters[String(appData.currentChapter)] || appData.chapters["1"];
+  }
+
+  function normalizeAns(s) {
+    const greek = {alpha:'α', beta:'β', gamma:'γ', delta:'δ', epsilon:'ε', theta:'θ', lambda:'λ', mu:'μ', pi:'π', rho:'ρ', sigma:'σ', tau:'τ', phi:'φ', psi:'ψ', omega:'ω', Omega:'ω', Delta:'δ', Sigma:'σ'};
+    let v = String(s || '').trim().replace(/^\$|\$$/g, '').replace(/^\\\(|\\\)$/g, '');
+    v = v.replace(/\\([A-Za-z]+)/g, (m, name) => greek[name] || m);
+    v = v.replace(/\\left|\\right/g, '').replace(/[{}]/g, '').replace(/\\cdot|\\times/g, '×').replace(/\\div/g, '÷');
+    return v.toLowerCase().replace(/\s+/g, '').replace(/−/g, '-').replace(/\*\*/g, '^');
+  }
+
+  function checkBlankMatch(userVal, ansPattern) {
+    const u = normalizeAns(userVal);
+    if (!u) return false;
+    const acceptable = String(ansPattern || '').split('|').map(normalizeAns).filter(Boolean);
+    return acceptable.includes(u);
+  }
+
+  function formatQuestionWithBlank(qStr, filledText) { return escapeHtml(mathText(qStr)); }
+
+  function formatExamQuestionHtml(qStr) {
+    const escaped = escapeHtml(qStr);
+    const blankLine = `<span class="exam-blank-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>`;
+    if (/(?:_{3,}|…{2,}|\.{4,}|-{4,})/.test(escaped)) {
+      return escaped.replace(/(?:_{3,}|…{2,}|\.{4,}|-{4,})/g, blankLine);
+    }
+    return escaped + ' ' + blankLine;
+  }
+
+  function renderChapterSelectors() {
+    const mainSel = document.getElementById('chapter-select');
+    const editSel = document.getElementById('edit-ch-select');
+    const nlmSel = document.getElementById('nlm-ch-select');
+    const examSel = document.getElementById('exam-ch-scope');
+    const pills = document.getElementById('chapter-pills');
+    const cur = String(appData.currentChapter);
+    const prevEditVal = editSel && editSel.value ? String(editSel.value) : cur;
+    const prevNlmVal = nlmSel && nlmSel.value ? String(nlmSel.value) : cur;
+
+    let optsHtml = '';
+    let pillsHtml = '';
+    let totalAll = 0;
+    for (let i = 1; i <= 13; i++) {
+      const k = String(i);
+      const ch = appData.chapters[k] || { title: 'Chapter ' + i, questions: [] };
+      const cnt = ch.questions.length;
+      totalAll += cnt;
+      optsHtml += `<option value="${k}" ${k === cur ? 'selected' : ''}>${escapeHtml(ch.title)} (${cnt} ပုဒ်)</option>`;
+      pillsHtml += `<button type="button" class="ch-pill ${cnt > 0 ? 'has-q' : ''} ${k === cur ? 'active' : ''}" data-ch="${k}">Ch ${i}${cnt > 0 ? ' (' + cnt + ')' : ''}</button>`;
+    }
+    if (mainSel) {
+      mainSel.innerHTML = optsHtml;
+      mainSel.value = cur;
+    }
+    if (editSel) {
+      editSel.innerHTML = optsHtml;
+      editSel.value = appData.chapters[prevEditVal] ? prevEditVal : cur;
+    }
+    if (nlmSel) {
+      nlmSel.innerHTML = optsHtml;
+      nlmSel.value = appData.chapters[prevNlmVal] ? prevNlmVal : cur;
+    }
+    if (examSel) {
+      const prevVal = examSel.value || 'ALL';
+      examSel.innerHTML = `<option value="ALL" ${prevVal === 'ALL' ? 'selected' : ''}>🌟 All Chapters — Chapter 1 မှ 13 အားလုံး (စုစုပေါင်း ${totalAll} ပုဒ်)</option>` +
+        optsHtml.replace(/ selected/g, '');
+      if (prevVal !== 'ALL') examSel.value = prevVal;
+    }
+    if (pills) pills.innerHTML = pillsHtml;
+  }
+
+  function updateScoreUI() {
+    const ch = getCurChObj();
+    const total = ch.questions.length;
+    let correct = 0;
+    let answered = 0;
+    ch.questions.forEach((item, idx) => {
+      if (userAnswers[idx]) {
+        answered++;
+        if (userAnswers[idx].isCorrect) correct++;
+      }
+    });
+    document.getElementById('score-pill').textContent = `ရမှတ်: ${correct} / ${total}`;
+    const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    const sumText = document.getElementById('summary-text');
+    if (total > 0 && answered === total) {
+      const scorePct = Math.round((correct / total) * 100);
+      sumText.textContent = `🎉 ဖြေဆိုပြီးပါပြီ! စုစုပေါင်းရမှတ်: ${correct} / ${total} (${scorePct}%)`;
+    } else {
+      sumText.textContent = `ဖြေဆိုပြီး: ${answered} / ${total} ပုဒ်`;
+    }
+  }
+
+
+  function primary(item) { return String(item.ans || '').split('|')[0].trim(); }
+  function mathText(s) {
+    s=String(s||'').replace(/\\\s+(?=[A-Za-z])/g,'\\');
+    if (!/\$|\\\(|\\\[/.test(s) && /\\[A-Za-z]/.test(s)) return '$'+s+'$';
+    return s;
+  }
+  function mcqOptions(item, chapter) { return ['True','False']; }
+  function choiceLabel(i){return String.fromCharCode(65+i);}
+  function examChoices(item){return item.options.map((s,i)=>`<div class="exam-option">${choiceLabel(i)}. ${escapeHtml(mathText(s))}</div>`).join('');}
+
+  function renderQuiz() {
+    persistAppData(false);
+    const ch = getCurChObj();
+    document.getElementById('main-title').textContent = appData.quizTitle;
+    document.getElementById('chapter-subtitle').textContent = ch.title;
+    renderChapterSelectors();
+
+    const container = document.getElementById('quiz-container');
+    if (!ch.questions.length) {
+      container.innerHTML = `<div class="empty-state">ဤအခန်း (${escapeHtml(ch.title)}) အတွက် မေးခွန်းများ မထည့်သွင်းရသေးပါ။<br>အပေါ်ရှိ <b>⚙️ ဆရာ/ဆရာမ Options</b> မှတစ်ဆင့် ထည့်သွင်းနိုင်ပါသည်။</div>`;
+      updateScoreUI();
+      return;
+    }
+
+    let html = '';
+    ch.questions.forEach((item, idx) => {
+      const rec = userAnswers[idx];
+      const isAnswered = !!rec;
+      let cardCls = 'q-card';
+      if (isAnswered) cardCls += (rec.isCorrect ? ' correct' : ' wrong');
+      const primaryAns = String(item.ans || '').split('|')[0].trim();
+
+      html += `
+        <div class="${cardCls}" id="q-card-${idx}">
+          <div class="q-meta">Chapter ${appData.currentChapter} • မေးခွန်း (${idx + 1})</div>
+          <div class="q-text">${idx + 1}. ${formatQuestionWithBlank(item.q, isAnswered ? primaryAns : '')}</div>
+          <div class="mcq-options">${mcqOptions(item, appData.currentChapter).map((s,i)=>`<button type="button" class="mcq-option ${isAnswered && s===primaryAns?'right-choice':''} ${isAnswered && rec.input===s && !rec.isCorrect?'wrong-choice':''}" data-check-idx="${idx}" data-choice="${i}" ${isAnswered?'disabled':''}><b>${choiceLabel(i)}.</b> ${escapeHtml(mathText(s))}</button>`).join('')}</div>
+          ${isAnswered ? `
+            <div class="exp-box ${rec.isCorrect ? 'right-fb' : 'wrong-fb'}">
+              <b>${rec.isCorrect ? '✓ မှန်ကန်ပါသည်' : '✕ မှားယွင်းနေပါသည် — အဖြေမှန်: ' + escapeHtml(primaryAns)}</b>
+              ${item.exp ? '<div style="margin-top:4px;">💡 ' + escapeHtml(item.exp) + '</div>' : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+    updateScoreUI();
+    renderMath(container);
+  }
+
+  function submitBlank(idx, choice) {
+    const ch = getCurChObj();
+    const item = ch.questions[idx];
+    if (!item || userAnswers[idx]) return;
+    const val = mcqOptions(item, appData.currentChapter)[choice] || '';
+    if (!val) {
+      showToast('⚠️ အဖြေအရင် ရိုက်ထည့်ပါ');
+      return;
+    }
+    userAnswers[idx] = {
+      input: val,
+      isCorrect: val === primary(item)
+    };
+    renderQuiz();
+  }
+
+  function switchChapter(chKey) {
+    appData.currentChapter = String(chKey);
+    userAnswers = {};
+    renderQuiz();
+  }
+
+  /* =========================================================
+     RANDOM EXAM GENERATOR & PRINT / PDF ENGINE
+     ========================================================= */
+  function fisherYatesShuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function pickRandomForChapter(chKey, count) {
+    const ch = appData.chapters[String(chKey)];
+    if (!ch || !ch.questions || !ch.questions.length) return [];
+    const pool = ch.questions.map((item, idx) => ({
+      sig: `${chKey}_${idx}`,
+      q: item.q,
+      ans: item.ans,
+      exp: item.exp, options: mcqOptions(item, chKey)
+    }));
+
+    // Prioritize unseen questions compared to the immediately preceding generation
+    const fresh = pool.filter(x => !lastPickedSignatures.has(x.sig));
+    const seen = pool.filter(x => lastPickedSignatures.has(x.sig));
+
+    let chosen = [];
+    if (fresh.length >= count) {
+      chosen = fisherYatesShuffle(fresh).slice(0, count);
+    } else {
+      chosen = fisherYatesShuffle(fresh).concat(
+        fisherYatesShuffle(seen).slice(0, Math.max(0, count - fresh.length))
+      );
+    }
+    return chosen;
+  }
+
+  function generateRandomExam(silent = false) {
+    const scope = document.getElementById('exam-ch-scope').value || 'ALL';
+    let perCh = parseInt(document.getElementById('exam-per-ch').value, 10);
+    if (isNaN(perCh) || perCh < 1) perCh = 5;
+    if (perCh > 50) perCh = 50;
+    document.getElementById('exam-per-ch').value = String(perCh);
+
+    const chKeys = scope === 'ALL'
+      ? Array.from({ length: 13 }, (_, i) => String(i + 1))
+      : [String(scope)];
+
+    const newSignatures = new Set();
+    const sections = [];
+    let runningNum = 1;
+    let totalQuestions = 0;
+
+    chKeys.forEach(k => {
+      const ch = appData.chapters[k];
+      if (!ch || !ch.questions || !ch.questions.length) return;
+      const picked = pickRandomForChapter(k, perCh);
+      const numberedItems = picked.map(item => {
+        newSignatures.add(item.sig);
+        totalQuestions++;
+        return {
+          num: runningNum++,
+          q: item.q,
+          ans: item.ans,
+          exp: item.exp, options: item.options
+        };
+      });
+      sections.push({
+        chKey: k,
+        chTitle: ch.title,
+        items: numberedItems
+      });
+    });
+
+    lastPickedSignatures = newSignatures;
+    generatedExamSections = sections;
+
+    const statusEl = document.getElementById('exam-status-info');
+    if (statusEl) {
+      const scopeLabel = scope === 'ALL' ? 'All Chapters (Ch 1–13)' : `Chapter ${scope}`;
+      statusEl.textContent = `✓ ထုတ်ယူပြီး: ${scopeLabel} | တစ်ခန်းလျှင် ${perCh} ပုဒ်နှုန်း — စုစုပေါင်း ${totalQuestions} ပုဒ် (ထပ်နှိပ်ပါက မေးခွန်းအသစ်များ ပြောင်းပေးပါမည်)`;
+    }
+
+    renderExamSheet();
+    if (!silent) {
+      showToast(`🎲 မေးခွန်းအသစ် ${totalQuestions} ပုဒ် ကျပန်းထုတ်ပြီးပါပြီ`);
+    }
+  }
+
+  function setExamView(mode) {
+    examViewMode = mode;
+    document.getElementById('btn-view-q').classList.toggle('active', mode === 'questions');
+    document.getElementById('btn-view-ak').classList.toggle('active', mode === 'answers');
+    renderExamSheet();
+  }
+
+  function renderExamSheet() {
+    const sheet = document.getElementById('exam-paper-sheet');
+    if (!sheet) return;
+
+    if (!generatedExamSections.length) {
+      sheet.innerHTML = `<div style="text-align:center; padding:30px; color:#6b7280; font-family:sans-serif;">မေးခွန်းမရှိသေးပါ။ <b>🎲 မေးခွန်းအသစ် ကျပန်းထုတ်မည်</b> ကို နှိပ်ပါ။</div>`;
+      return;
+    }
+
+    const mainTitle = appData.quizTitle || 'G-12 PHYSICS — TRUE / FALSE QUESTIONS';
+    const subTitle = document.getElementById('exam-paper-subtitle').value.trim() || 'SECTION (A) — TRUE / FALSE QUESTIONS';
+    const scope = document.getElementById('exam-ch-scope').value || 'ALL';
+    const totalQ = generatedExamSections.reduce((acc, s) => acc + s.items.length, 0);
+    const todayStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+
+    if (examViewMode === 'questions') {
+      let bodyHtml = '';
+      generatedExamSections.forEach(sec => {
+        if (scope === 'ALL') {
+          bodyHtml += `<div class="exam-ch-section"><div class="exam-ch-heading">${escapeHtml(sec.chTitle)}</div>`;
+        } else {
+          bodyHtml += `<div class="exam-ch-section"><div class="exam-ch-heading">${escapeHtml(sec.chTitle)}</div>`;
+        }
+        sec.items.forEach(item => {
+          bodyHtml += `
+            <div class="exam-q-item">
+              <span class="exam-q-num">${item.num}.</span>
+              <span>${formatQuestionWithBlank(item.q, '')}</span>${examChoices(item)}
+            </div>
+          `;
+        });
+        bodyHtml += `</div>`;
+      });
+
+      sheet.innerHTML = `
+        <div class="exam-paper-header">
+          <h2>${escapeHtml(mainTitle)}</h2>
+          <div class="exam-sub">${escapeHtml(subTitle)}</div>
+          <div class="exam-meta-line">
+            <span>Name: ___________________________</span>
+            <span>Roll No: ____________</span>
+            <span>Total: ${totalQ} Marks</span>
+            <span>Date: ${todayStr}</span>
+          </div>
+        </div>
+        <div style="font-size:13.5px; font-weight:700; margin-bottom:10px;">Decide whether each statement is True or False.</div>
+        ${bodyHtml}
+      `;
+    } else {
+      // ANSWER KEY VIEW
+      let akHtml = `<div class="answer-key-grid">`;
+      generatedExamSections.forEach(sec => {
+        akHtml += `<div class="ak-ch-title">${escapeHtml(sec.chTitle)}</div>`;
+        sec.items.forEach(item => {
+          const ansDisplay = item.options.length ? choiceLabel(item.options.indexOf(primary(item))) + '. ' + mathText(primary(item)) : '';
+          akHtml += `
+            <div class="ak-item">
+              <b>${item.num}.</b> ${ansDisplay ? escapeHtml(ansDisplay) : '<span class="no-ans-badge">အဖြေမဖြည့်ရသေး</span>'}
+            </div>
+          `;
+        });
+      });
+      akHtml += `</div>`;
+
+      sheet.innerHTML = `
+        <div class="exam-paper-header">
+          <h2>${escapeHtml(mainTitle)}</h2>
+          <div class="exam-sub">🔑 ANSWER KEY — ${escapeHtml(subTitle)}</div>
+          <div class="exam-meta-line">
+            <span>Scope: ${scope === 'ALL' ? 'All Chapters (Ch 1–13)' : 'Chapter ' + scope}</span>
+            <span>Total Items: ${totalQ}</span>
+            <span>Generated: ${todayStr}</span>
+          </div>
+        </div>
+        ${akHtml}
+      `;
+    }
+    renderMath(sheet);
+  }
+
+  function copyExamPlainText() {
+    if (!generatedExamSections.length) return;
+    const subTitle = document.getElementById('exam-paper-subtitle').value.trim();
+    let lines = [appData.quizTitle, subTitle, '========================================'];
+    if (examViewMode === 'questions') {
+      lines.push('[QUESTION PAPER]', '');
+      generatedExamSections.forEach(sec => {
+        lines.push('--- ' + sec.chTitle + ' ---');
+        sec.items.forEach(item => {
+          lines.push(`${item.num}. ${item.q}`, ...item.options.map((s,i)=>`${choiceLabel(i)}. ${s}`));
+        });
+        lines.push('');
+      });
+    } else {
+      lines.push('[ANSWER KEY]', '');
+      generatedExamSections.forEach(sec => {
+        lines.push('--- ' + sec.chTitle + ' ---');
+        sec.items.forEach(item => {
+          lines.push(`${item.num}. ${item.options.length ? choiceLabel(item.options.indexOf(primary(item))) + '. ' + primary(item) : '(No answer set)'}`);
+        });
+        lines.push('');
+      });
+    }
+    const txt = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast(examViewMode === 'questions' ? '✓ မေးခွန်းစာရွက် စာသား Copy ကူးပြီးပါပြီ' : '✓ Answer Key စာသား Copy ကူးပြီးပါပြီ');
+      });
+    }
+  }
+
+  /* =========================================================
+     TEACHER MODAL & EXISTING MANAGEMENT FUNCTIONS
+     ========================================================= */
+  function refreshTeacherModal() {
+    const editCh = document.getElementById('edit-ch-select').value || String(appData.currentChapter);
+    const ch = appData.chapters[editCh];
+    document.getElementById('edit-main-title').value = appData.quizTitle;
+    document.getElementById('edit-ch-title').value = ch.title;
+    document.getElementById('manage-q-count').textContent = ch.questions.length;
+
+    const listEl = document.getElementById('manage-q-list');
+    if (!ch.questions.length) {
+      listEl.innerHTML = '<div style="color:var(--muted); font-size:13px;">မေးခွန်း မရှိသေးပါ။</div>';
+    } else {
+      listEl.innerHTML = ch.questions.map((item, i) => `
+        <div class="q-manage-item">
+          <div style="flex:1; font-size:13px;">
+            <b>${i + 1}.</b> ${escapeHtml(item.q)}
+            <div style="margin-top:4px; color:var(--green); font-weight:700;">
+              အဖြေမှန်: ${item.ans ? escapeHtml(item.ans) : '<span style="color:var(--amber);">⚠️ မဖြည့်ရသေး</span>'}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:12px;" data-edit-idx="${i}">✏️</button>
+            <button type="button" class="btn-red" data-del-idx="${i}">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderMath(listEl);
+
+    const grid = document.getElementById('export-ch-grid');
+    let gHtml = '';
+    for (let i = 1; i <= 13; i++) {
+      const c = appData.chapters[String(i)];
+      gHtml += `<div class="ch-stat-card"><b>Ch ${i}</b>: ${c.questions.length} ပုဒ်<div style="font-size:11px; color:var(--muted);">${escapeHtml(c.title)}</div></div>`;
+    }
+    grid.innerHTML = gHtml;
+  }
+
+  function parseNlmTF(rawText) {
+    const lines = rawText.split(/\r?\n/);
+    const questions = [];
+    const keyMap = {};
+    let inKeySection = false;
+    let curQ = null;
+
+    for (let raw of lines) {
+      if (!raw.trim() || /^[-*_]{3,}$/.test(raw.trim())) continue;
+      const line = cleanNlmLine(raw);
+      if (!line) continue;
+
+      if (/^(answer\s*key|အဖြေမှန်)/i.test(line)) {
+        inKeySection = true;
+        if (curQ) { questions.push(curQ); curQ = null; }
+        continue;
+      }
+
+      if (inKeySection) {
+        const km = line.match(/^(\d+)[.):\-\s]+(.+)$/);
+        if (km) {
+          const num = parseInt(km[1], 10);
+          const parts = km[2].split(/\s+[—–]\s+/);
+          keyMap[num] = { ans: parts[0].trim(), exp: (parts[1] || '').trim() };
+        }
+        continue;
+      }
+
+      const ansInline = line.match(/^(?:answer|correct\s*answer|အဖြေ(?:မှန်)?)\s*[:\-–—]\s*(.+)$/i);
+      if (ansInline && curQ) {
+        curQ.ans = ansInline[1].trim();
+        continue;
+      }
+
+      const expInline = line.match(/^(?:explanation|ရှင်းလင်းချက်)\s*[:\-–—]\s*(.*)$/i);
+      if (expInline && curQ) {
+        curQ.exp = expInline[1].trim();
+        continue;
+      }
+
+      const opt = line.match(/^([A-D])[.)]\s*(.+)$/i);
+      if(opt && curQ){ (curQ.options ||= [])[opt[1].toUpperCase().charCodeAt(0)-65]=opt[2]; continue; }
+      const qMatch = line.match(/^(\d+)[.)]\s+(.*)$/);
+      if (qMatch) {
+        if (curQ) questions.push(curQ);
+        curQ = {
+          num: parseInt(qMatch[1], 10),
+          q: qMatch[2],
+          ans: '',
+          exp: ''
+        };
+      } else if (curQ) {
+        curQ.q += ' ' + line;
+      }
+    }
+    if (curQ) questions.push(curQ);
+
+    questions.forEach((item, idx) => {
+      const k = keyMap[item.num] || keyMap[idx + 1];
+      if (k) {
+        item.ans = k.ans;
+        if (k.exp && !item.exp) item.exp = k.exp;
+      }
+    });
+    questions.forEach(item=>{if(item.options && /^[A-D][.)]?$/i.test(item.ans)) item.ans=item.options[item.ans[0].toUpperCase().charCodeAt(0)-65]||'';});
+    return questions.map(item => ({...item, ans: /^(true|t|a)$/i.test(item.ans.trim()) ? "True" : /^(false|f|b)$/i.test(item.ans.trim()) ? "False" : "", options:["True","False"]})).filter(item=>item.ans);
+  }
+
+  function updateNlmPreview() {
+    const raw = document.getElementById('nlm-textarea').value;
+    const box = document.getElementById('nlm-preview-box');
+    if (!raw.trim()) {
+      parsedNlmBuffer = [];
+      box.innerHTML = 'NotebookLM စာသား Paste ချပြီး စစ်ဆေးကြည့်ပါ။';
+      return;
+    }
+    parsedNlmBuffer = parseNlmTF(raw);
+    if (!parsedNlmBuffer.length) {
+      box.innerHTML = '<span style="color:var(--amber);">⚠️ True / False မေးခွန်းပုံစံ မတွေ့ရှိပါ။</span>';
+      return;
+    }
+    const matched = parsedNlmBuffer.filter(x => x.ans).length;
+    box.innerHTML = `<div style="color:var(--green); font-weight:700; margin-bottom:8px;">✓ တွေ့ရှိသော မေးခွန်း: ${parsedNlmBuffer.length} ပုဒ် (Answer Key: ${matched}/${parsedNlmBuffer.length})</div>` +
+      parsedNlmBuffer.slice(0, 8).map((item, i) => `
+        <div style="padding:6px 0; border-top:1px solid var(--border);">
+          <b>${i + 1}.</b> ${escapeHtml(item.q)} → <span style="color:var(--accent); font-weight:700;">${escapeHtml(item.ans || '⚠️ မတွေ့')}</span>
+        </div>
+      `).join('');
+    renderMath(box);
+  }
+
+  function insertAtCursor(targetId, text) {
+    const el = document.getElementById(targetId);
+    if (!el || el.disabled) return;
+    const start = el.selectionStart ?? el.value.length;
+    const end = el.selectionEnd ?? el.value.length;
+    el.value = el.value.slice(0, start) + text + el.value.slice(end);
+    const emptyGroup = text.indexOf('{}');
+    const pos = start + (emptyGroup >= 0 ? emptyGroup + 1 : text.length);
+    el.focus();
+    el.setSelectionRange(pos, pos);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function updateStudentMathPreview(input) {
+    if (!input || !input.id.startsWith('fb-inp-')) return;
+    const preview = document.getElementById(input.id.replace('fb-inp-', 'fb-preview-'));
+    if (!preview) return;
+    const value = input.value.trim();
+    preview.innerHTML = value ? escapeHtml(value) : 'Formula preview ပေါ်လာမည်။';
+    renderMath(preview);
+  }
+
+  function openTeacherModalWithTab(tabId) {
+    document.getElementById('edit-ch-select').value = String(appData.currentChapter);
+    document.getElementById('nlm-ch-select').value = String(appData.currentChapter);
+    refreshTeacherModal();
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+    if (tabId === 'tab-exam' && !generatedExamSections.length) {
+      generateRandomExam(true);
+    }
+    document.getElementById('teacher-modal').classList.add('open');
+  }
+
+  function initApp() {
+    renderQuiz();
+
+    const backupInput = document.getElementById('backup-file-input');
+    if (backupInput) backupInput.addEventListener('change', function() {
+      const file = this.files && this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function() {
+        try {
+          const raw = JSON.parse(String(reader.result || '{}'));
+          const restored = raw.appData || raw;
+          if (!restored || !restored.chapters || !restored.quizTitle || Object.values(restored.chapters).some(c=>c.questions.some(q=>! ["True","False"].includes(q.ans)))) throw new Error('Invalid backup');
+          if (!confirm('လက်ရှိမေးခွန်းများကို Backup ထဲက မေးခွန်းများဖြင့် အစားထိုးမလား?')) return;
+          appData = restored;
+          userAnswers = {};
+          persistAppData(false);
+          renderQuiz();
+          refreshTeacherModal();
+          showToast('✓ Backup မှ မေးခွန်းများ ပြန်ယူပြီးပါပြီ');
+        } catch (err) { showToast('⚠️ Backup ဖိုင်ကို ဖတ်မရပါ'); }
+        backupInput.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('chapter-select').addEventListener('change', function() {
+      switchChapter(this.value);
+    });
+
+    document.getElementById('chapter-pills').addEventListener('click', function(e) {
+      const pill = e.target.closest('[data-ch]');
+      if (pill) switchChapter(pill.dataset.ch);
+    });
+
+    // Exam controls live update
+    const examScopeEl = document.getElementById('exam-ch-scope');
+    if (examScopeEl) examScopeEl.addEventListener('change', () => generateRandomExam(false));
+    const examPerChEl = document.getElementById('exam-per-ch');
+    if (examPerChEl) examPerChEl.addEventListener('change', () => generateRandomExam(false));
+    const examSubEl = document.getElementById('exam-paper-subtitle');
+    if (examSubEl) examSubEl.addEventListener('input', () => renderExamSheet());
+
+    document.getElementById('quiz-container').addEventListener('click', function(e) {
+      const tool = e.target.closest('[data-insert]');
+      if (tool) { insertAtCursor(tool.dataset.target, tool.dataset.insert); return; }
+      const btn = e.target.closest('[data-check-idx]');
+      if (btn && !btn.disabled) {
+        submitBlank(parseInt(btn.dataset.checkIdx, 10), Number(btn.dataset.choice));
+      }
+    });
+
+    document.getElementById('quiz-container').addEventListener('input', function(e) {
+      if (e.target.classList.contains('fb-input')) updateStudentMathPreview(e.target);
+    });
+
+    document.getElementById('quiz-container').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && e.target.dataset.enterIdx !== undefined) {
+        e.preventDefault();
+        submitBlank(parseInt(e.target.dataset.enterIdx, 10));
+      }
+    });
+
+    
+    document.getElementById('edit-ch-select')?.addEventListener('change', function() {
+      document.getElementById('edit-q-index').value = '-1';
+      document.getElementById('form-heading').textContent = '+ True / False မေးခွန်းအသစ် ထည့်ရန်';
+      refreshTeacherModal();
+    });
+
+    ['q-input', 'ans-input', 'exp-input'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', function() {
+        const prev = document.getElementById('live-math-preview');
+        const qVal = document.getElementById('q-input').value.trim();
+        const ansVal = document.getElementById('ans-input').value.trim();
+        prev.innerHTML = qVal
+          ? `<b>Preview:</b> ${formatQuestionWithBlank(qVal, ansVal)}`
+          : '👁️ Live Math Preview: စာရိုက်ထည့်သည်နှင့် ဤနေရာတွင် ပေါ်လာပါမည်။';
+        renderMath(prev);
+      });
+    });
+
+    document.getElementById('nlm-textarea')?.addEventListener('input', updateNlmPreview);
+
+    document.addEventListener('click', function(e) {
+      const toggleMath = e.target.closest('[data-toggle-math]');
+      if (toggleMath) {
+        const panel = document.getElementById(toggleMath.dataset.toggleMath);
+        if (panel) {
+          const willOpen = panel.hidden;
+          panel.hidden = !willOpen;
+          toggleMath.setAttribute('aria-expanded', String(willOpen));
+          toggleMath.textContent = (willOpen ? '－' : '＋') + ' Greek / Math လက်ကွက်' + (willOpen ? ' ပိတ်ရန်' : ' ဖွင့်ရန်');
+        }
+        return;
+      }
+      const mathTool = e.target.closest('[data-insert]');
+      if (mathTool && !document.getElementById('quiz-container').contains(mathTool)) {
+        insertAtCursor(mathTool.dataset.target, mathTool.dataset.insert);
+        return;
+      }
+      const tabBtn = e.target.closest('.tab-btn');
+      if (tabBtn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        tabBtn.classList.add('active');
+        const panel = document.getElementById(tabBtn.dataset.tab);
+        if (panel) panel.classList.add('active');
+        if (tabBtn.dataset.tab === 'tab-exam' && !generatedExamSections.length) {
+          generateRandomExam(true);
+        }
+        return;
+      }
+
+      const editBtn = e.target.closest('[data-edit-idx]');
+      if (editBtn) {
+        const idx = parseInt(editBtn.dataset.editIdx, 10);
+        const chKey = document.getElementById('edit-ch-select').value;
+        const item = appData.chapters[chKey].questions[idx];
+        document.getElementById('edit-q-index').value = String(idx);
+        document.getElementById('form-heading').textContent = `✏️ မေးခွန်း (${idx + 1}) ကို ပြင်ဆင်ရန်`;
+        document.getElementById('q-input').value = item.q;
+        document.getElementById('ans-input').value = item.ans;
+        document.getElementById('options-input').value = (item.options || []).join('\n');
+        document.getElementById('exp-input').value = item.exp || '';
+        document.getElementById('q-input').focus();
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-del-idx]');
+      if (delBtn) {
+        const idx = parseInt(delBtn.dataset.delIdx, 10);
+        const chKey = document.getElementById('edit-ch-select').value;
+        appData.chapters[chKey].questions.splice(idx, 1);
+        if (chKey === String(appData.currentChapter)) userAnswers = {};
+        refreshTeacherModal();
+        renderQuiz();
+        showToast('✓ မေးခွန်းကို ဖျက်ပြီးပါပြီ');
+        return;
+      }
+
+      const actEl = e.target.closest('[data-action]');
+      if (!actEl) return;
+      const action = actEl.dataset.action;
+
+      if (action === 'open-modal') {
+        openTeacherModalWithTab('tab-exam');
+      } else if (action === 'open-exam-gen') {
+        openTeacherModalWithTab('tab-exam');
+      } else if (action === 'close-modal') {
+        document.getElementById('teacher-modal').classList.remove('open');
+      } else if (action === 'generate-random-exam') {
+        generateRandomExam(false);
+      } else if (action === 'exam-view-q') {
+        setExamView('questions');
+      } else if (action === 'exam-view-ak') {
+        setExamView('answers');
+      } else if (action === 'print-exam-sheet') {
+        if (!generatedExamSections.length) generateRandomExam(true);
+        setTimeout(() => window.print(), 150);
+      } else if (action === 'copy-exam-text') {
+        copyExamPlainText();
+      } else if (action === 'copy-score') {
+        const name = document.getElementById('student-name').value.trim() || 'ကျောင်းသား/သူ';
+        const ch = getCurChObj();
+        const total = ch.questions.length;
+        let correct = 0;
+        ch.questions.forEach((item, idx) => { if (userAnswers[idx] && userAnswers[idx].isCorrect) correct++; });
+        const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+        const msg = `အမည်: ${name} | အခန်း: ${ch.title} (True / False) | ရမှတ်: ${correct}/${total} (${pct}%)`;
+        const success = () => showToast('✓ ရမှတ်ကို Copy ကူးပြီးပါပြီ');
+        const fallback = () => {
+          const ta = document.createElement('textarea'); ta.value = msg;
+          ta.style.cssText = 'position:fixed;left:0;top:0;opacity:0';
+          document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0,ta.value.length);
+          let copied = false; try { copied = document.execCommand('copy'); } catch(e) {} ta.remove();
+          if (copied) success(); else window.prompt('ရမှတ်ကို ရွေးချယ်ပြီး Copy ကူးပါ', msg);
+        };
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(success).catch(fallback); else fallback(); } catch(e) { fallback(); }
+      } else if (action === 'reset-quiz') {
+        userAnswers = {};
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (action === 'save-titles') {
+        appData.quizTitle = document.getElementById('edit-main-title').value.trim() || appData.quizTitle;
+        const chKey = document.getElementById('edit-ch-select').value;
+        appData.chapters[chKey].title = document.getElementById('edit-ch-title').value.trim() || ('Chapter ' + chKey);
+        refreshTeacherModal();
+        renderQuiz();
+        showToast('✓ ခေါင်းစဉ်များ သိမ်းဆည်းပြီးပါပြီ');
+      } else if (action === 'save-question') {
+        const qText = document.getElementById('q-input').value.trim();
+        const ansText = document.getElementById('ans-input').value.trim();
+        if (!qText || !ansText) { showToast('⚠️ မေးခွန်းနှင့် အဖြေမှန် ဖြည့်ပါ'); return; }
+        const expText = document.getElementById('exp-input').value.trim();
+        const chKey = document.getElementById('edit-ch-select').value;
+        const editIdx = parseInt(document.getElementById('edit-q-index').value, 10);
+        const obj = { q: qText, ans: ansText, exp: expText, options: document.getElementById('options-input').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean) };
+        if (editIdx >= 0) {
+          appData.chapters[chKey].questions[editIdx] = obj;
+        } else {
+          appData.chapters[chKey].questions.push(obj);
+        }
+        document.getElementById('edit-q-index').value = '-1';
+        document.getElementById('form-heading').textContent = '+ True / False မေးခွန်းအသစ် ထည့်ရန်';
+        document.getElementById('q-input').value = '';
+        document.getElementById('ans-input').value = 'True';
+        document.getElementById('options-input').value = '';
+        document.getElementById('exp-input').value = '';
+        if (chKey === String(appData.currentChapter)) userAnswers = {};
+        refreshTeacherModal();
+        renderQuiz();
+        showToast('✓ မေးခွန်း သိမ်းဆည်းပြီးပါပြီ');
+      } else if (action === 'clear-q-form') {
+        document.getElementById('edit-q-index').value = '-1';
+        document.getElementById('form-heading').textContent = '+ True / False မေးခွန်းအသစ် ထည့်ရန်';
+        document.getElementById('q-input').value = '';
+        document.getElementById('ans-input').value = 'True';
+        document.getElementById('options-input').value = '';
+        document.getElementById('exp-input').value = '';
+      } else if (action === 'parse-nlm') {
+        updateNlmPreview();
+      } else if (action === 'nlm-append' || action === 'nlm-replace') {
+        updateNlmPreview();
+        if (!parsedNlmBuffer.length) { showToast('⚠️ ထည့်သွင်းရန် မေးခွန်းမတွေ့ပါ'); return; }
+        const chKey = document.getElementById('nlm-ch-select').value;
+        undoBackup = { chKey, questions: JSON.parse(JSON.stringify(appData.chapters[chKey].questions)) };
+        const cleanItems = parsedNlmBuffer.map(x => ({ q: x.q, ans: x.ans, exp: x.exp, options: x.options }));
+        if (action === 'nlm-replace') {
+          appData.chapters[chKey].questions = cleanItems;
+        } else {
+          appData.chapters[chKey].questions.push(...cleanItems);
+        }
+        document.getElementById('undo-btn').style.display = 'inline-block';
+        switchChapter(chKey);
+        refreshTeacherModal();
+        showToast(`✓ Chapter ${chKey} ထဲသို့ ${cleanItems.length} ပုဒ် ထည့်သွင်းပြီးပါပြီ`);
+      } else if (action === 'nlm-undo') {
+        if (!undoBackup) return;
+        appData.chapters[undoBackup.chKey].questions = undoBackup.questions;
+        switchChapter(undoBackup.chKey);
+        refreshTeacherModal();
+        document.getElementById('undo-btn').style.display = 'none';
+        undoBackup = null;
+        showToast('↩️ မူလမေးခွန်းများ ပြန်ယူပြီးပါပြီ');
+      } else if (action === 'export-backup') {
+        const backup = { format: 'G12-Physics-True / False-Backup', version: 2, savedAt: new Date().toISOString(), appData };
+        downloadBlob('tf_backup.json', JSON.stringify(backup, null, 2), 'application/json;charset=utf-8');
+        showToast('✓ Backup JSON သိမ်းပြီးပါပြီ');
+      } else if (action === 'import-backup') {
+        document.getElementById('backup-file-input').click();
+      } else if (action === 'export-master') {
+        persistAppData(false);
+        exportCleanHtml(false, 'tf_master.html');
+      } else if (action === 'export-student') {
+        exportCleanHtml(true, 'tf_students.html');
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+</script>
+</body>
+</html>
